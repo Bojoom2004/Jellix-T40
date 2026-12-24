@@ -36,7 +36,7 @@ jobs:
           set -eux
           dpkg --add-architecture i386
           apt-get update
-          apt-get install -y file unzip zip python3 sudo libc6-i386 libstdc++6:i386 zlib1g:i386
+          apt-get install -y build-essential file unzip zip python3 sudo libc6-i386 libstdc++6:i386 zlib1g:i386
 
       - name: Assemble and extract T40 into repository workspace
         shell: bash
@@ -157,8 +157,10 @@ jobs:
           gcc -O2 -Wall -Wextra tools/mipsrun.c -o out/tools/mipsrun
           gcc -O2 -Wall -Wextra tools/stockrun.c -o out/tools/stockrun
           file out/tools/mipsrun out/tools/stockrun
-          out/tools/mipsrun 2>&1 | grep -q 'mipsrun core.so rom frames'
-          out/tools/stockrun 2>&1 | grep -q 'stockrun lib.so rom'
+          out/tools/mipsrun > out/tools/mipsrun_usage.txt 2>&1 || true
+          out/tools/stockrun > out/tools/stockrun_usage.txt 2>&1 || true
+          grep -q 'mipsrun core.so rom frames' out/tools/mipsrun_usage.txt
+          grep -q 'stockrun lib.so rom' out/tools/stockrun_usage.txt
           # Run the MIPS interpreter against the just-built NES core and a bundled test ROM.
           ROM="$(find "$RUNNER_TEMP/jellix-kit" cores/source_all -type f -iname '*.nes' -print -quit)"
           test -n "$ROM"

@@ -1,0 +1,3 @@
+== /tmp/jxq/out/nes/nes.so: ПРИНЯТО
+   .text 22744 Б, .data 0 Б, .bss 21032 Б; экспорт: jx_core_get_api
+   инструкций 4969 (функций 63), nop 2.5%, ld/st 36.4% (стек 19.4% от ld/st), lwl/lwr 0, mul/div 3

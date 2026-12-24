@@ -149,6 +149,30 @@ jobs:
           file "$JX_OUT/$NAME.so"
           ls -lh "$JX_OUT/$NAME.so"
 
+      - name: Validate remaining T40 tools and PC runners
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p out/tools
+          gcc -O2 -Wall -Wextra tools/mipsrun.c -o out/tools/mipsrun
+          gcc -O2 -Wall -Wextra tools/stockrun.c -o out/tools/stockrun
+          file out/tools/mipsrun out/tools/stockrun
+          out/tools/mipsrun 2>&1 | grep -q 'mipsrun core.so rom frames'
+          out/tools/stockrun 2>&1 | grep -q 'stockrun lib.so rom'
+          # Run the MIPS interpreter against the just-built NES core and a bundled test ROM.
+          ROM="$(find "$RUNNER_TEMP/jellix-kit" cores/source_all -type f -iname '*.nes' -print -quit)"
+          test -n "$ROM"
+          NOKEYS=1 MAXINS=2000000000 out/tools/mipsrun out/cores_nes_qn/nes_qn/nes_qn.so "$ROM" 3 - > out/tools/mipsrun_nes.log 2>&1
+          grep -q 'hash ' out/tools/mipsrun_nes.log
+          # Native PC-side regression suites (portable core + GBC + libc).
+          bash cores/source_all/host/run_host_tests.sh all > out/tools/host_tests.log 2>&1
+          bash cores/source_all/host/run_gbc_tests.sh > out/tools/gbc_tests.log 2>&1
+          grep -q 'PASS' out/tools/gbc_tests.log
+          # Exercise the separate T40 C/C++ GBA build pipeline and its SO validator.
+          bash scripts/build_gba.sh
+          test -s out/gba/gba.so
+          find out -maxdepth 3 -type f -printf '%p %s bytes\\n' | sort
+
       - name: Upload build products and diagnostics
         if: always()
         uses: actions/upload-artifact@v4

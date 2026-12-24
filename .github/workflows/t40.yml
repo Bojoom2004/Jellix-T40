@@ -110,17 +110,8 @@ jobs:
             cp -a "$(dirname "$TOOL")/." cores/source_all/tools/
           fi
           test -s cores/source_all/tools/build_lr_local.sh
+          sed -i 's/^DATA=\${DATA_ADDR:-auto}$/DATA=\${2:-\${DATA_ADDR:-auto}}/' cores/source_all/tools/build_lr_local.sh
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
-
-      - name: Diagnose libretro build helper arguments
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,240p' cores/source_all/tools/build_lr_local.sh
-          grep -R -n -E 'адрес должен быть числом|DATA_ADDR|DATAADDR' cores/source_all/tools/build_lr_local.sh cores/source_all/tools/build_core.sh
-          grep -n -C 5 'адрес должен быть числом' toolchain/T40_new/scripts/t40m.py
-          grep -n -E 'base.addr|data.addr|add_argument.*vaddr' toolchain/T40_new/scripts/t40m.py
-          sed -i '/try: vaddr=int(a.vaddr/i\\    print("ADDR_DEBUG", repr(a.vaddr), repr(a.base_addr), repr(a.data_addr))' toolchain/T40_new/scripts/t40m.py
 
       - name: Build NES libretro core with T40
         shell: bash

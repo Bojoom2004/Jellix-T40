@@ -34,9 +34,9 @@ jobs:
       - name: Install host compatibility and utilities
         run: |
           set -eux
-          sudo dpkg --add-architecture i386
-          sudo apt-get update
-          sudo apt-get install -y file unzip zip python3 sudo libc6-i386 libstdc++6:i386 zlib1g:i386
+          dpkg --add-architecture i386
+          apt-get update
+          apt-get install -y file unzip zip python3 sudo libc6-i386 libstdc++6:i386 zlib1g:i386
 
       - name: Assemble and extract T40 into repository workspace
         shell: bash
@@ -66,7 +66,7 @@ jobs:
         run: |
           set -euxo pipefail
           test -d toolchain/T40_new/toolchain/06.61
-          sudo ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
+          ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
           test -L /usr/local/sde6
           readlink -f /usr/local/sde6
 
@@ -92,7 +92,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          sudo -E bash scripts/build_emulator.sh "$GITHUB_WORKSPACE/out/emulator"
+          bash scripts/build_emulator.sh "$GITHUB_WORKSPACE/out/emulator"
           test -s out/emulator/emulator.app
           file out/emulator/emulator.app
           ls -lh out/emulator/emulator.app
@@ -102,7 +102,7 @@ jobs:
         run: |
           set -euxo pipefail
           DATA_ADDR=0x514a0000
-          sudo -E bash scripts/build_core.sh nes_qn "$DATA_ADDR"
+          bash scripts/build_core.sh nes_qn "$DATA_ADDR"
           find out -type f -name '*.so' -size +0c -print
           test -n "$(find out -type f -name '*.so' -size +0c -print -quit)"
 

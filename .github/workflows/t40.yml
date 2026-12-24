@@ -23,6 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Cache extracted T40 toolchain
+        uses: actions/cache@v4
+        with:
+          path: toolchain/T40_new
+          key: t40-${{ runner.os }}-${{ hashFiles('toolchain_T40.zip', 'toolchain_T40.zip.part*') }}
+
       - name: Install host compatibility and utilities
         run: |
           set -eux
@@ -34,18 +40,22 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          if [ -f toolchain_T40.zip ]; then
-            ARCHIVE=toolchain_T40.zip
-          elif [ -f toolchain_T40.zip.part00 ] && [ -f toolchain_T40.zip.part01 ] && [ -f toolchain_T40.zip.part02 ]; then
-            cat toolchain_T40.zip.part00 toolchain_T40.zip.part01 toolchain_T40.zip.part02 > /tmp/toolchain_T40.zip
-            ARCHIVE=/tmp/toolchain_T40.zip
+          if [ -d toolchain/T40_new/toolchain/06.61 ]; then
+            echo "T40 restored from Actions cache; skipping archive assembly and extraction."
           else
-            echo "::error::T40 archive parts are missing"
-            exit 1
+            if [ -f toolchain_T40.zip ]; then
+              ARCHIVE=toolchain_T40.zip
+            elif [ -f toolchain_T40.zip.part00 ] && [ -f toolchain_T40.zip.part01 ] && [ -f toolchain_T40.zip.part02 ]; then
+              cat toolchain_T40.zip.part00 toolchain_T40.zip.part01 toolchain_T40.zip.part02 > /tmp/toolchain_T40.zip
+              ARCHIVE=/tmp/toolchain_T40.zip
+            else
+              echo "::error::T40 archive parts are missing"
+              exit 1
+            fi
+            unzip -t "$ARCHIVE"
+            unzip -oq "$ARCHIVE" -d .
           fi
-          unzip -t "$ARCHIVE"
-          unzip -oq "$ARCHIVE" -d .
-          test -d toolchain/T40_new
+          test -d toolchain/T40_new/toolchain/06.61
           find toolchain/T40_new -type f -perm /111 -exec file {} \; | head -100 || true
           find toolchain/T40_new -type f -name '*.sh' -exec chmod +x {} +
 
@@ -80,7 +90,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          bash scripts/build_emulator.sh "$GITHUB_WORKSPACE/out/emulator"
+          sudo -E bash scripts/build_emulator.sh "$GITHUB_WORKSPACE/out/emulator"
           test -s out/emulator/emulator.app
           file out/emulator/emulator.app
           ls -lh out/emulator/emulator.app
@@ -90,7 +100,7 @@ jobs:
         run: |
           set -euxo pipefail
           DATA_ADDR=0x514a0000
-          bash scripts/build_core.sh nes_qn "$DATA_ADDR"
+          sudo -E bash scripts/build_core.sh nes_qn "$DATA_ADDR"
           find out -type f -name '*.so' -size +0c -print
           test -n "$(find out -type f -name '*.so' -size +0c -print -quit)"
 

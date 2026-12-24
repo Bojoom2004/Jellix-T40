@@ -1,0 +1,17 @@
+# Jellix v1.30 — рекомендуемые настройки ядер
+md.pad=6button
+md.region=auto
+md.fm=on
+md.psg=on
+md.sound_rate=22050
+md.frameskip=0
+nes_qn.skip_next=1
+nes_qn.overscan=crop8
+nes_qn.equalizer=nes
+nes_qn.frameskip=3
+snes.snes9x2002_low_pass_filter=disabled
+# прозрачность ВКЛ: при disabled ломается небо/тени (градиент в SMAS)
+snes.snes9x2002_transparency=enabled
+snes.snes9x2002_frameskip=auto_threshold
+snes.snes9x2002_frameskip_threshold=30
+snes.snes9x2002_frameskip_interval=4

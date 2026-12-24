@@ -13,6 +13,28 @@
 #include <stdlib.h>
 #include "libretro.h"
 
+#ifndef JXLR_NAME
+# define JXLR_NAME "Libretro core"
+#endif
+#ifndef JXLR_EXT
+# define JXLR_EXT "rom"
+#endif
+#ifndef JXLR_W
+# define JXLR_W 256
+#endif
+#ifndef JXLR_H
+# define JXLR_H 240
+#endif
+#ifndef JXLR_FPS
+# define JXLR_FPS 60
+#endif
+#ifndef JXLR_RATE
+# define JXLR_RATE 32000
+#endif
+#ifndef JXLR_MEM
+# define JXLR_MEM (512u * 1024u)
+#endif
+
 #ifndef JXLR_FRAME_PAIRS
 # define JXLR_FRAME_PAIRS 4096          /* кольцо звука, пар */
 #endif

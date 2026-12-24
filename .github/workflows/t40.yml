@@ -119,6 +119,12 @@ jobs:
           set -euxo pipefail
           sed -n '1,240p' cores/source_all/tools/build_lr_local2.sh
           sed -n '1,240p' cores/source_all/tools/build_core_cpp.sh
+      - name: Inspect C++ linker wrapper
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sed -n '1,240p' cores/source_all/tools/build_core.sh
+          sed -n '1,180p' cores/source_all/tools/build_manifest.sh
       - name: Build NES libretro core with T40
         shell: bash
         run: |

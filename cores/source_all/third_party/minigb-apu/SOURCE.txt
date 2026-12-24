@@ -1,0 +1,9 @@
+minigb_apu — эмулятор APU Game Boy (MiniGBS Alex Baines, адаптация Mahyar Koshkouei).
+Файлы взяты из Peanut-GB-master.zip (examples/sdl2/minigb_apu/), версия Peanut-GB 1.3.0
+(id коммита архива d0bcca771c83a2638c93a9ae61f3d51f226dc905).
+Лицензия: MIT, Copyright (c) 2017 Alex Baines, (c) 2019 Mahyar Koshkouei — текст в файле LICENSE рядом (дословная копия).
+Изменения Jellix (ищите "JELLIX PATCH" в minigb_apu.h / minigb_apu.c), всего три, поведения не меняют:
+1) по умолчанию формат int16 (раньше требовался -DMINIGB_APU_AUDIO_FORMAT_S16SYS);
+2) в .h удалены макросы DMG_CLOCK_FREQ/SCREEN_REFRESH_CYCLES/VERTICAL_SYNC (литералы double);
+   AUDIO_SAMPLES считается целыми числами (548 при 32768 Гц);
+3) в .c частота 4194304u целым числом.

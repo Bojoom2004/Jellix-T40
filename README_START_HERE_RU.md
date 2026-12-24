@@ -25,3 +25,15 @@ cd scripts
 1) Распаковать light — получится папка `jellix_build_kit/`.
 2) Склеить части: Linux `cat toolchain_T40.zip.part* > toolchain_T40.zip`, Windows `copy /b toolchain_T40.zip.part00+toolchain_T40.zip.part01+... toolchain_T40.zip`.
 3) Распаковать `toolchain_T40.zip` в `jellix_build_kit/` так, чтобы получилось `jellix_build_kit/toolchain/T40_new/`.
+
+## Сборка непосредственно на GitHub
+
+В репозитории настроен workflow **T40 toolchain + Jellix build** (`.github/workflows/t40.yml`). Он:
+1. объединяет `toolchain_T40.zip.part00/01/02` в единый ZIP;
+2. проверяет ZIP и распаковывает его в корень рабочей копии (ожидается `toolchain/T40_new/`);
+3. устанавливает 32-битные runtime-библиотеки для старых x86-инструментов T40;
+4. запускает self-test, если он входит в комплект;
+5. собирает `emulator.app` и NES QuickNES `.so`;
+6. публикует сборки и диагностические логи как Actions artifact.
+
+Запуск: GitHub → **Actions** → **T40 toolchain + Jellix build** → **Run workflow**. Результаты открываются в завершённом запуске в разделе **Artifacts**. Сборка выполняется на GitHub-hosted Ubuntu runner, не на локальном компьютере.

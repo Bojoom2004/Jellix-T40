@@ -1,75 +1,97 @@
-name: T40 toolchain validation
+name: T40 toolchain + Jellix build
 
 on:
   workflow_dispatch:
-    inputs:
-      run_selftest:
-        description: Run bundled T40 self-test when the toolchain archive is present
-        required: false
-        default: "true"
   push:
     paths:
       - ".github/workflows/t40.yml"
+      - "toolchain_T40.zip"
+      - "toolchain_T40.zip.part*"
+      - "jellix_build_kit_light.zip"
       - "toolchain/**"
-      - "jellix_build_kit/**"
+      - "scripts/**"
+      - "emulator/**"
+      - "cores/source_all/**"
 
 permissions:
   contents: read
 
 jobs:
-  inspect-and-test:
+  t40-build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Host environment
+
+      - name: Install host compatibility and utilities
         run: |
           set -eux
-          uname -a
-          dpkg --print-architecture
-          lscpu
+          sudo dpkg --add-architecture i386
           sudo apt-get update
-          sudo apt-get install -y file unzip zip python3 qemu-user qemu-user-static libc6-i386
-      - name: Locate toolchain and inspect binaries
-        shell: bash
-        run: |
-          set -euxo pipefail
-          find . -maxdepth 5 -type f \( -name 'sde-gcc' -o -name 'mipsel-*-gcc' -o -name 't40.py' -o -name 'selftest.sh' \) -print
-          find toolchain jellix_build_kit -type f -print 2>/dev/null | head -300 || true
-          while IFS= read -r f; do
-            file "$f"
-          done < <(find toolchain -type f -perm -111 2>/dev/null | head -100)
-      - name: Extract supplied toolchain archive if present
+          sudo apt-get install -y file unzip zip python3 libc6-i386 libstdc++6:i386 zlib1g:i386
+
+      - name: Assemble and extract T40 into repository workspace
         shell: bash
         run: |
           set -euxo pipefail
           if [ -f toolchain_T40.zip ]; then
-            mkdir -p toolchain
-            unzip -oq toolchain_T40.zip -d toolchain
+            ARCHIVE=toolchain_T40.zip
           elif [ -f toolchain_T40.zip.part00 ] && [ -f toolchain_T40.zip.part01 ] && [ -f toolchain_T40.zip.part02 ]; then
             cat toolchain_T40.zip.part00 toolchain_T40.zip.part01 toolchain_T40.zip.part02 > /tmp/toolchain_T40.zip
-            unzip -oq /tmp/toolchain_T40.zip -d toolchain
+            ARCHIVE=/tmp/toolchain_T40.zip
           else
-            echo "T40 archive not uploaded yet; host runner validation completed."
+            echo "::error::T40 archive parts are missing"
+            exit 1
           fi
-      - name: T40 self-test
-        if: ${{ inputs.run_selftest != 'false' }}
+          unzip -t "$ARCHIVE"
+          unzip -oq "$ARCHIVE" -d .
+          test -d toolchain/T40_new
+          find toolchain/T40_new -type f -perm /111 -exec file {} \; | head -100 || true
+          find toolchain/T40_new -type f -name '*.sh' -exec chmod +x {} +
+
+      - name: Locate compiler and run toolchain self-test
         shell: bash
         run: |
           set -euxo pipefail
-          test_script="$(find toolchain -type f -name selftest.sh -print -quit || true)"
-          if [ -n "$test_script" ]; then
-            chmod +x "$test_script"
-            bash "$test_script"
+          find toolchain/T40_new -type f \( -name 'sde-gcc' -o -name '*mips*gcc*' -o -name 't40m.py' -o -name 'selftest.sh' \) -print
+          SELFTEST="$(find toolchain/T40_new -type f -name selftest.sh -print -quit || true)"
+          if [ -n "$SELFTEST" ]; then
+            bash "$SELFTEST"
           else
-            echo "No selftest.sh found. Toolchain execution test is pending archive upload."
+            echo "No bundled selftest.sh; proceeding with actual project build smoke tests."
           fi
-      - name: Upload diagnostics
+          T40_DIR="$PWD/toolchain/T40_new"
+          COMPILER="$(find "$T40_DIR" -type f \( -name 'sde-gcc' -o -name 'mipsel-unknown-elf-gcc' -o -name 'mipsel-linux-gcc' \) -print -quit)"
+          if [ -n "$COMPILER" ]; then
+            file "$COMPILER"
+            "$COMPILER" --version
+          fi
+
+      - name: Build emulator.app with T40
+        shell: bash
+        run: |
+          set -euxo pipefail
+          bash scripts/build_emulator.sh "$GITHUB_WORKSPACE/out/emulator"
+          test -s out/emulator/emulator.app
+          file out/emulator/emulator.app
+          ls -lh out/emulator/emulator.app
+
+      - name: Build NES libretro core with T40
+        shell: bash
+        run: |
+          set -euxo pipefail
+          DATA_ADDR=0x514a0000
+          bash scripts/build_core.sh nes_qn "$DATA_ADDR"
+          find out -type f -name '*.so' -size +0c -print
+          test -n "$(find out -type f -name '*.so' -size +0c -print -quit)"
+
+      - name: Upload build products and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: t40-validation-logs
+          name: jellix-t40-build-results
           path: |
+            out/**
             **/*.log
-            **/selftest*.txt
-          if-no-files-found: ignore
+            **/validate*.txt
+          if-no-files-found: warn

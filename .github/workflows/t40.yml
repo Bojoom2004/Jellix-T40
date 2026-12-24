@@ -1,0 +1,75 @@
+name: T40 toolchain validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_selftest:
+        description: Run bundled T40 self-test when the toolchain archive is present
+        required: false
+        default: "true"
+  push:
+    paths:
+      - ".github/workflows/t40.yml"
+      - "toolchain/**"
+      - "jellix_build_kit/**"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-and-test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host environment
+        run: |
+          set -eux
+          uname -a
+          dpkg --print-architecture
+          lscpu
+          sudo apt-get update
+          sudo apt-get install -y file unzip zip python3 qemu-user qemu-user-static libc6-i386
+      - name: Locate toolchain and inspect binaries
+        shell: bash
+        run: |
+          set -euxo pipefail
+          find . -maxdepth 5 -type f \( -name 'sde-gcc' -o -name 'mipsel-*-gcc' -o -name 't40.py' -o -name 'selftest.sh' \) -print
+          find toolchain jellix_build_kit -type f -print 2>/dev/null | head -300 || true
+          while IFS= read -r f; do
+            file "$f"
+          done < <(find toolchain -type f -perm -111 2>/dev/null | head -100)
+      - name: Extract supplied toolchain archive if present
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if [ -f toolchain_T40.zip ]; then
+            mkdir -p toolchain
+            unzip -oq toolchain_T40.zip -d toolchain
+          elif [ -f toolchain_T40.zip.part00 ] && [ -f toolchain_T40.zip.part01 ] && [ -f toolchain_T40.zip.part02 ]; then
+            cat toolchain_T40.zip.part00 toolchain_T40.zip.part01 toolchain_T40.zip.part02 > /tmp/toolchain_T40.zip
+            unzip -oq /tmp/toolchain_T40.zip -d toolchain
+          else
+            echo "T40 archive not uploaded yet; host runner validation completed."
+          fi
+      - name: T40 self-test
+        if: ${{ inputs.run_selftest != 'false' }}
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test_script="$(find toolchain -type f -name selftest.sh -print -quit || true)"
+          if [ -n "$test_script" ]; then
+            chmod +x "$test_script"
+            bash "$test_script"
+          else
+            echo "No selftest.sh found. Toolchain execution test is pending archive upload."
+          fi
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t40-validation-logs
+          path: |
+            **/*.log
+            **/selftest*.txt
+          if-no-files-found: ignore

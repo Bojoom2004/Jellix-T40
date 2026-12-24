@@ -3,10 +3,12 @@
 set -euo pipefail; . "$(dirname "$0")/env.sh"
 O="${1:-$OUT/emulator}"; rm -rf "$O"; mkdir -p "$O"
 cd "$JX_T40"
-# The bundled 32-bit loader is incompatible with the glibc shipped by the CI image.
-# Use the host's matching i386 loader while keeping the T40 runtime library directory.
-if [ -e /lib/ld-linux.so.2 ] && [ -d "$JX_T40/tools/runtime/lib" ]; then
-  cp -L /lib/ld-linux.so.2 "$JX_T40/tools/runtime/lib/ld-linux.so.2"
+# Use a matched host i386 glibc pair. Mixing the host loader with the bundled
+# legacy libc causes GLIBC_PRIVATE symbol failures in sde-as and other tools.
+RUNTIME_LIB="$JX_T40/tools/runtime/lib"
+if [ -d "$RUNTIME_LIB" ] && [ -e /lib/i386-linux-gnu/ld-linux.so.2 ] && [ -e /lib/i386-linux-gnu/libc.so.6 ]; then
+  cp -L /lib/i386-linux-gnu/ld-linux.so.2 "$RUNTIME_LIB/ld-linux.so.2"
+  cp -L /lib/i386-linux-gnu/libc.so.6 "$RUNTIME_LIB/libc.so.6"
 fi
 python3 scripts/t40m.py "$EMU_SRC/act/jlxe_main.c" "$EMU_SRC/act/act_hal.c" "$EMU_SRC/act/act_audio.c" --with-sound \
   --type app --vaddr 0x68800000 --name emulator -I "$EMU_SRC/act" -I "$EMU_SRC/core" -I "$EMU_SRC/ui" --out "$O" \

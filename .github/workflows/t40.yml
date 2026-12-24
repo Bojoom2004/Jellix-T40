@@ -110,6 +110,13 @@ jobs:
             cp -a "$(dirname "$TOOL")/." cores/source_all/tools/
           fi
           test -s cores/source_all/tools/build_lr_local.sh
+          KIT_SRC="$RUNNER_TEMP/jellix-kit/jellix_build_kit/cores/source_all"
+          if [ -d "$KIT_SRC/quicknes" ]; then cp -a "$KIT_SRC/quicknes" cores/source_all/; fi
+          if [ -d "$KIT_SRC/third_party/quicknes" ]; then
+            mkdir -p cores/source_all/third_party
+            cp -a "$KIT_SRC/third_party/quicknes" cores/source_all/third_party/
+          fi
+          find cores/source_all -type f -path '*quicknes*' | head -40
           python3 - <<'PY'
           from pathlib import Path
           p = Path("cores/source_all/tools/sdegxx.py")

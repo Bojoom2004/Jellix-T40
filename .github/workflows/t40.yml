@@ -117,7 +117,6 @@ jobs:
             cp -a "$KIT_SRC/third_party/quicknes" cores/source_all/third_party/
           fi
           find cores/source_all -type f -path '*quicknes*' -print
-          find "$RUNNER_TEMP/jellix-kit" -type f \\( -name 'jx_core_quicknes.cpp' -o -name 'jx_cxx_rt.cpp' \\) -print
           python3 - <<'PY'
           from pathlib import Path
           p = Path("cores/source_all/tools/sdegxx.py")

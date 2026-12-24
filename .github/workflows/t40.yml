@@ -129,6 +129,12 @@ jobs:
           PY
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
+      - name: Inspect T40 patch requirements
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sed -n '1,260p' cores/source_all/tools/patch_t40.py
+          grep -n -E 'add_argument|so-cxx|so-profile|source_list\(inp\)' toolchain/T40_new/scripts/t40m.py
       - name: Build NES libretro core with T40
         shell: bash
         run: |

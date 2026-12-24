@@ -117,6 +117,8 @@ jobs:
             cp -a "$KIT_SRC/third_party/quicknes" cores/source_all/third_party/
           fi
           find cores/source_all -type f -path '*quicknes*' -print
+          sed -i 's/ --so-cxx//' cores/source_all/tools/build_core_cpp.sh
+          sed -i 's/--so-profile "$JX_PROFILE"/--cflag=-mtune=24kec --cflag=-mno-dsp --cflag=-msoft-float --cflag=-mno-check-zero-division --cflag=-ffreestanding --cflag=-fno-strict-aliasing --cflag=-fomit-frame-pointer/' cores/source_all/tools/build_core.sh
           python3 - <<'PY'
           from pathlib import Path
           p = Path("cores/source_all/tools/sdegxx.py")
@@ -129,12 +131,6 @@ jobs:
           PY
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
-      - name: Inspect T40 patch requirements
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,260p' cores/source_all/tools/patch_t40.py
-          grep -n -E 'add_argument|so-cxx|so-profile|source_list\(inp\)' toolchain/T40_new/scripts/t40m.py
       - name: Build NES libretro core with T40
         shell: bash
         run: |
@@ -144,7 +140,6 @@ jobs:
           export JX_OUT="$GITHUB_WORKSPACE/out/cores_nes_qn"
           export JX_PROFILE=fast
           export JX_DATA=0x514a0000
-          python3 "$JX_SRC/tools/patch_t40.py" "$JX_T40"
           . "$JX_SRC/manifests/nes_qn.conf"
           SRCS_ABS=()
           for src in $SRCS; do SRCS_ABS+=("$JX_SRC/$src"); done

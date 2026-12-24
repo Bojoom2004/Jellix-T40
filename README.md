@@ -52,5 +52,3 @@ Actions → T40 toolchain + Jellix build → Run workflow. Artifact jellix-t40-b
 
 Ограничения CI: stockrun проверен компиляцией и --help, но не реальным stock .so; GBC host regression отсутствует без Walnut-CGB; полные SNES/MD host suites отсутствуют. Отсутствующий тест не считается пройденным.
 
-## Важно
-Инструменты не прошивают устройство и не меняют флэш. Прошивка — только вручную владельцем через Actions Video Product Tool (ADFU). Не публикуйте ROM/BIOS/закрытые SDK-компоненты без права на распространение.

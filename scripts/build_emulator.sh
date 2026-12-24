@@ -3,6 +3,9 @@
 set -euo pipefail; . "$(dirname "$0")/env.sh"
 O="${1:-$OUT/emulator}"; rm -rf "$O"; mkdir -p "$O"
 cd "$JX_T40"
+# The legacy 32-bit GCC 3.4.4 cc1 uses deep stack frames on large C translation units.
+# Give the compiler an unlimited process stack to avoid its internal stack-canary abort.
+ulimit -s unlimited
 # Use a matched host i386 glibc pair. Mixing the host loader with the bundled
 # legacy libc causes GLIBC_PRIVATE symbol failures in sde-as and other tools.
 RUNTIME_LIB="$JX_T40/tools/runtime/lib"

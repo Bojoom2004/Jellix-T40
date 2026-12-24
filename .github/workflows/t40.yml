@@ -49,6 +49,15 @@ jobs:
           find toolchain/T40_new -type f -perm /111 -exec file {} \; | head -100 || true
           find toolchain/T40_new -type f -name '*.sh' -exec chmod +x {} +
 
+      - name: Prepare legacy SDE compatibility path
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test -d toolchain/T40_new/toolchain/06.61
+          sudo ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
+          test -L /usr/local/sde6
+          readlink -f /usr/local/sde6
+
       - name: Locate compiler and run toolchain self-test
         shell: bash
         run: |

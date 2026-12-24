@@ -110,29 +110,24 @@ jobs:
             cp -a "$(dirname "$TOOL")/." cores/source_all/tools/
           fi
           test -s cores/source_all/tools/build_lr_local.sh
-          sed -i 's/^DATA=\${DATA_ADDR:-auto}$/DATA=\${2:-\${DATA_ADDR:-auto}}/' cores/source_all/tools/build_lr_local.sh
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
-      - name: Inspect C++ libretro build entrypoints
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,240p' cores/source_all/tools/build_lr_local2.sh
-          sed -n '1,240p' cores/source_all/tools/build_core_cpp.sh
-      - name: Inspect C++ linker wrapper
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,240p' cores/source_all/tools/build_core.sh
-          sed -n '1,180p' cores/source_all/tools/build_manifest.sh
       - name: Build NES libretro core with T40
         shell: bash
         run: |
           set -euxo pipefail
-          DATA_ADDR=0x514a0000
-          bash scripts/build_core.sh nes_qn "$DATA_ADDR"
-          find out -type f -name '*.so' -size +0c -print
-          test -n "$(find out -type f -name '*.so' -size +0c -print -quit)"
+          export JX_SRC="$GITHUB_WORKSPACE/cores/source_all"
+          export JX_T40="$GITHUB_WORKSPACE/toolchain/T40_new"
+          export JX_OUT="$GITHUB_WORKSPACE/out/cores_nes_qn"
+          export JX_PROFILE=fast
+          export JX_DATA=0x514a0000
+          . "$JX_SRC/manifests/nes_qn.conf"
+          SRCS_ABS=()
+          for src in $SRCS; do SRCS_ABS+=("$JX_SRC/$src"); done
+          bash "$JX_SRC/tools/build_core_cpp.sh" "$NAME" "$CPP_SRCS" "${SRCS_ABS[@]}"
+          test -s "$JX_OUT/$NAME.so"
+          file "$JX_OUT/$NAME.so"
+          ls -lh "$JX_OUT/$NAME.so"
 
       - name: Upload build products and diagnostics
         if: always()

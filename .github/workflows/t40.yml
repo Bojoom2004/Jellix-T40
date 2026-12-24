@@ -113,6 +113,12 @@ jobs:
           sed -i 's/^DATA=\${DATA_ADDR:-auto}$/DATA=\${2:-\${DATA_ADDR:-auto}}/' cores/source_all/tools/build_lr_local.sh
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
+      - name: Inspect C++ libretro build entrypoints
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sed -n '1,240p' cores/source_all/tools/build_lr_local2.sh
+          sed -n '1,240p' cores/source_all/tools/build_core_cpp.sh
       - name: Build NES libretro core with T40
         shell: bash
         run: |

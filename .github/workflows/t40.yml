@@ -118,6 +118,7 @@ jobs:
           set -euxo pipefail
           sed -n '1,240p' cores/source_all/tools/build_lr_local.sh
           grep -R -n -E 'адрес должен быть числом|DATA_ADDR|DATAADDR' cores/source_all/tools/build_lr_local.sh cores/source_all/tools/build_core.sh
+          grep -n -C 5 'адрес должен быть числом' toolchain/T40_new/scripts/t40m.py
 
       - name: Build NES libretro core with T40
         shell: bash

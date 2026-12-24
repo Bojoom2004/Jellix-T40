@@ -97,6 +97,21 @@ jobs:
           file out/emulator/emulator.app
           ls -lh out/emulator/emulator.app
 
+      - name: Restore core build tools from light kit
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test -s jellix_build_kit_light.zip
+          mkdir -p "$RUNNER_TEMP/jellix-kit"
+          unzip -oq jellix_build_kit_light.zip -d "$RUNNER_TEMP/jellix-kit"
+          TOOL="$(find "$RUNNER_TEMP/jellix-kit" -type f -path '*/tools/build_lr_local.sh' -print -quit)"
+          if [ -n "$TOOL" ]; then
+            mkdir -p cores/source_all/tools
+            cp -a "$(dirname "$TOOL")/." cores/source_all/tools/
+          fi
+          test -s cores/source_all/tools/build_lr_local.sh
+          find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
+
       - name: Build NES libretro core with T40
         shell: bash
         run: |

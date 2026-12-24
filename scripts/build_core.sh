@@ -4,4 +4,4 @@
 # Результат: $OUT/cores_NAME/NAME.so (только если валидатор сказал ПРИНЯТО)
 set -e; . "$(dirname "$0")/env.sh"
 N=$1; export JX_OUT="$OUT/cores_$N"; rm -rf "$JX_OUT"
-DATA_ADDR=${2:?нужен DATA_ADDR} TAILN=8 bash "$JX_SRC/tools/build_lr_local.sh" "$N"
+DATA_ADDR=${2:?нужен DATA_ADDR} TAILN=8 bash "$JX_SRC/tools/build_lr_local.sh" "$N" "$2"

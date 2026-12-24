@@ -167,6 +167,7 @@ jobs:
           NOKEYS=1 MAXINS=2000000000 out/tools/mipsrun out/cores_nes_qn/nes_qn/nes_qn.so "$ROM" 3 - > out/tools/mipsrun_nes.log 2>&1
           grep -q 'hash ' out/tools/mipsrun_nes.log
           # Native PC-side regression suites (portable core + GBC + libc).
+          chmod +x cores/source_all/host/*.sh
           bash cores/source_all/host/run_host_tests.sh all > out/tools/host_tests.log 2>&1
           bash cores/source_all/host/run_gbc_tests.sh > out/tools/gbc_tests.log 2>&1
           grep -q 'PASS' out/tools/gbc_tests.log

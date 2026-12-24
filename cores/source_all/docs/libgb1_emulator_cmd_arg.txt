@@ -1,0 +1,27 @@
+structure_type _emulator_cmd_arg, размер 512
+  +0x00  <анонимная union_type>             arg
+    union_type <anon>, размер 512
+      +0x00  int                                save_index
+      +0x00  video_dimension_info_t             diminfo
+        structure_type _video_demension_info, размер 12
+          +0x00  int                                xsize
+          +0x04  int                                ysize
+          +0x08  int                                out_format
+      +0x00  int                                audio_arg
+      +0x00  int                                video_mode_arg
+      +0x00  int                                rom_status_arg
+      +0x00  char[512]                          loadrom_arg
+      +0x00  short unsigned int *               outbuff_ptr
+      +0x00  int                                input_mode_arg
+      +0x00  unsigned int                       analog_enable
+      +0x00  unsigned int                       updata_shock_data
+      +0x00  void *                             emu_shock_data
+      +0x00  code_info_t                        input_code_info
+        structure_type _code_info, размер 72
+          +0x00  unsigned int                       key_code_mode
+          +0x04  char[64]                           input_code
+          +0x44  unsigned int                       key_file_length
+structure_type _video_demension_info, размер 12
+  +0x00  int                                xsize
+  +0x04  int                                ysize
+  +0x08  int                                out_format

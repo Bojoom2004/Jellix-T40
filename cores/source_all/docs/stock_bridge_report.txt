@@ -1,0 +1,117 @@
+## libgb1.so
+.dlsym VA 0x5141449c size 16, .dlstr VA 0x514144ac size 32  (пар: 2)
+   пара 0: значение 0x514155d4, имя@0x514144ac (смещение в .dlstr 0x0) = GB1_SO_VERSION
+   пара 1: значение 0x5140e708, имя@0x514144bc (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x5140e708 -> возвращает адрес 0x51417b4c = general_plugin_info (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x51415000: 0xffffffff, 0x514075e8(gbcCoreInit), 0x5140e718(so_init), 0x00000000(crtbeginS.S)
+.dtors @0x51415010: 0xffffffff, 0x51407610(gbcCoreExit), 0x5140e720(so_exit), 0x00000000(crtbeginS.S)
+syscall-заглушек: 23; известные: mmm_ao_open@5140e728, mmm_ao_cmd@5140e734, mmm_ao_data@5140e740, mmm_ao_close@5140e74c, exit@51410d68, fopen@51410d74, fclose@51410d80, fread@51410d8c, fwrite@51410d98, fseek@51410da4, ftell@51410db0, api_install@51410dbc, api_uninstall@51410dc8, printf@51410dd4, get_count@51410de0, malloc@51410dec, free@51410df8, malloc_dma@51410e04, free_dma@51410e10, dlopen@51410e1c, dlclose@51410e28, sys_get_max_free@51410e34, get_sdram_cap@51410e40
+api_install вызван из 0x514075f8: id=7 таблица=0x5141559c
+   таблица функций (3): 0x51407748(gbcCoreLoop), 0x51407830(gbcEnqueueKey), 0x51407878(gbc_control)
+   control@0x51407878: команд 23, таблица переходов 0x51413250
+   cmd -> обработчик: 0: 0x51407964; 1: 0x51407954; 2: 0x51407944; 3: 0x514078d8; 4: 0x51407928; 5: 0x51407930; 6: 0x51407a24; 7: 0x51407a10; 8: 0x514079fc; 9,11,15,18,19,20,21: 0x514078c0; 10: 0x514079ec; 12: 0x514079dc; 13: 0x514079c0; 14: 0x514079b0; 16: 0x514078b0; 17: 0x514079a4; 22: 0x51407974
+
+## libm1.so
+.dlsym VA 0x514de4a4 size 16, .dlstr VA 0x514de4b4 size 32  (пар: 2)
+   пара 0: значение 0x514df030, имя@0x514de4b4 (смещение в .dlstr 0x0) = M1_SO_VERSION
+   пара 1: значение 0x514d9888, имя@0x514de4c4 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x514d9888 -> возвращает адрес 0x514f0c80  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514df000: 0xffffffff, 0x51400020, 0x514d9898, 0x00000000
+.dtors @0x514df010: 0xffffffff, 0x51400048, 0x514d98a0, 0x00000000
+syscall-заглушек: 21; известные: mmm_ao_open@514d98a8, mmm_ao_cmd@514d98b4, mmm_ao_data@514d98c0, mmm_ao_close@514d98cc, exit@514dbe68, fopen@514dbe74, fclose@514dbe80, fread@514dbe8c, fwrite@514dbe98, fseek@514dbea4, ftell@514dbeb0, api_install@514dbec8, api_uninstall@514dbed4, printf@514dbee0, malloc@514dbeec, free@514dbef8, dlopen@514dbf04, dlclose@514dbf10
+api_install вызван из 0x51400030: id=7 таблица=0x514df020
+   таблица функций (3): 0x51400068, 0x514002d0, 0x51400338
+   control@0x51400338: команд 23, таблица переходов 0x514dc050
+   cmd -> обработчик: 0,4: 0x514003c4; 1: 0x5140039c; 2: 0x514004e8; 3: 0x5140046c; 5: 0x514003e4; 6: 0x514005dc; 7,8,9,11,15,18,19,20,21: 0x51400380; 10: 0x514005cc; 12: 0x514005bc; 13: 0x51400598; 14: 0x51400588; 16: 0x51400374; 17: 0x5140057c; 22: 0x5140054c
+
+## libg1.so
+.dlsym VA 0x514d6370 size 16, .dlstr VA 0x514d6380 size 32  (пар: 2)
+   пара 0: значение 0x514d7b3c, имя@0x514d6380 (смещение в .dlstr 0x0) = G1_SO_VERSION
+   пара 1: значение 0x514cd3c0, имя@0x514d6390 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x514cd3c0 -> возвращает адрес 0x514d82ec  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514d7000: 0xffffffff, 0x5143ab78, 0x514cd3d0, 0x00000000
+.dtors @0x514d7010: 0xffffffff, 0x5143ae50, 0x514cd3d8, 0x00000000
+syscall-заглушек: 42; известные: mmm_ao_open@514cd3e0, mmm_ao_cmd@514cd3ec, mmm_ao_data@514cd3f8, mmm_ao_close@514cd404, exit@514cfafc, fopen@514cfb20, fclose@514cfb2c, fread@514cfb38, fwrite@514cfb44, fseek@514cfb5c, ftell@514cfb68, api_install@514cfbb0, api_uninstall@514cfbbc, printf@514cfbc8, dlopen@514cfbec, dlclose@514cfbf8
+api_install вызван из 0x5143ab88: id=7 таблица=0x514d7b40
+   таблица функций (3): 0x5143b460, 0x5143b4b0, 0x5143b4f8
+   control@0x5143b4f8: команд 23, таблица переходов 0x514d1ad0
+   cmd -> обработчик: 0: 0x5143b6b0; 1: 0x5143b6a0; 2: 0x5143b690; 3: 0x5143b680; 4: 0x5143b670; 5: 0x5143b660; 6: 0x5143b638; 7: 0x5143b628; 8: 0x5143b618; 9,19,21: 0x5143b560; 10: 0x5143b608; 11: 0x5143b5f8; 12: 0x5143b5e8; 13: 0x5143b5d8; 14: 0x5143b5c8; 15: 0x5143b5ac; 16: 0x5143b59c; 17: 0x5143b590; 18: 0x5143b580; 20: 0x5143b578; 22: 0x5143b530
+
+## libp1.so
+.dlsym VA 0x51479ebc size 16, .dlstr VA 0x51479ecc size 32  (пар: 2)
+   пара 0: значение 0x5148512c, имя@0x51479ecc (смещение в .dlstr 0x0) = P1_SO_VERSION
+   пара 1: значение 0x5146d058, имя@0x51479edc (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x5146d058 -> возвращает адрес 0x5148db88  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x5147a000: 0xffffffff, 0x514346c0, 0x5146d068, 0x00000000
+.dtors @0x5147a010: 0xffffffff, 0x514349e8, 0x5146d070, 0x00000000
+syscall-заглушек: 54; известные: mmm_ao_open@5146d078, mmm_ao_cmd@5146d084, mmm_ao_data@5146d090, mmm_ao_close@5146d09c, exit@51472a4c, fopen@51472a94, fclose@51472aa0, fread@51472aac, fwrite@51472ab8, fseek@51472adc, ftell@51472ae8, api_install@51472b50, api_uninstall@51472b5c, printf@51472b68, malloc@51472b74, free@51472b80, malloc_dma@51472b8c, free_dma@51472b98, dlopen@51472bc8, dlclose@51472bd4
+api_install вызван из 0x514346d0: id=7 таблица=0x51485120
+   таблица функций (8): 0x514349d0, 0x51434ed0, 0x51434fa8, 0x514790b0, 0x51436ed8, 0x51436ee0, 0x514370d8, 0x514372e8
+   control@0x51434fa8: команд 24, таблица переходов 0x51475010
+   cmd -> обработчик: 0: 0x514351b0; 1: 0x514351a0; 2: 0x51435190; 3: 0x51435180; 4: 0x51435170; 5: 0x51435160; 6: 0x5143513c; 7: 0x5143512c; 8: 0x5143511c; 9: 0x51435000; 10: 0x5143510c; 11: 0x514350fc; 12: 0x514350ec; 13: 0x514350dc; 14: 0x514350cc; 15: 0x514350b0; 16: 0x514350a0; 17: 0x51435094; 18: 0x51435084; 19: 0x51435064; 20: 0x51435058; 21: 0x51435048; 22: 0x51435018; 23: 0x51434fe0
+
+## libsfc.so
+.dlsym VA 0x514b5410 size 16, .dlstr VA 0x514b5420 size 32  (пар: 2)
+   пара 0: значение 0x514b8fe8, имя@0x514b5420 (смещение в .dlstr 0x0) = SFC_SO_VERSION
+   пара 1: значение 0x514ac318, имя@0x514b5430 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x514ac318 -> возвращает адрес 0x514be32c  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514b6000: 0xffffffff, 0x51465c18, 0x514ac328, 0x00000000
+.dtors @0x514b6010: 0xffffffff, 0x51465c40, 0x514ac330, 0x00000000
+syscall-заглушек: 41; известные: mmm_ao_open@514ac338, mmm_ao_cmd@514ac344, mmm_ao_data@514ac350, mmm_ao_close@514ac35c, exit@514b070c, fopen@514b0730, fclose@514b073c, fread@514b0754, fwrite@514b0760, fseek@514b0790, ftell@514b079c, api_install@514b07cc, api_uninstall@514b07d8, printf@514b07e4, dlopen@514b07f0, dlclose@514b07fc
+api_install вызван из 0x51465c28: id=7 таблица=0x514b8fec
+   таблица функций (3): 0x51466348, 0x51466378, 0x514664f0
+   control@0x514664f0: команд 23, таблица переходов 0x514b303c
+   cmd -> обработчик: 0: 0x514666b8; 1: 0x514666a8; 2: 0x51466698; 3: 0x51466688; 4: 0x51466678; 5: 0x51466668; 6: 0x51466640; 7: 0x51466630; 8: 0x51466620; 9: 0x51466610; 10: 0x51466600; 11: 0x514665f0; 12: 0x514665e0; 13: 0x514665d0; 14: 0x514665c0; 15: 0x514665a4; 16: 0x51466594; 17: 0x51466588; 18: 0x51466578; 19,21: 0x51466558; 20: 0x51466570; 22: 0x51466528
+
+## libsfc+.so
+.dlsym VA 0x514b1200 size 16, .dlstr VA 0x514b1210 size 32  (пар: 2)
+   пара 0: значение 0x514b4fd8, имя@0x514b1210 (смещение в .dlstr 0x0) = SFC_SO_VERSION
+   пара 1: значение 0x514ab2b0, имя@0x514b1220 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x514ab2b0 -> возвращает адрес 0x514ba23c  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514b2000: 0xffffffff, 0x51464d78, 0x514ab2c0, 0x00000000
+.dtors @0x514b2010: 0xffffffff, 0x51464da0, 0x514ab2c8, 0x00000000
+syscall-заглушек: 37; известные: mmm_ao_open@514ab2d0, mmm_ao_cmd@514ab2dc, mmm_ao_data@514ab2e8, mmm_ao_close@514ab2f4, exit@514acd84, fopen@514acda8, fclose@514acdb4, fread@514acdc0, fwrite@514acdcc, fseek@514acdf0, ftell@514acdfc, api_install@514ace20, api_uninstall@514ace2c, printf@514ace38, dlopen@514ace44, dlclose@514ace50
+api_install вызван из 0x51464d88: id=7 таблица=0x514b4fdc
+   таблица функций (3): 0x51465390, 0x514653c0, 0x51465538
+   control@0x51465538: команд 23, таблица переходов 0x514af600
+   cmd -> обработчик: 0: 0x514656e0; 1: 0x514656d0; 2: 0x514656c0; 3: 0x514656b0; 4: 0x514656a0; 5: 0x51465690; 6: 0x51465668; 7: 0x51465658; 8: 0x51465648; 9,11,19,21: 0x514655a0; 10: 0x51465638; 12: 0x51465628; 13: 0x51465618; 14: 0x51465608; 15: 0x514655ec; 16: 0x514655dc; 17: 0x514655d0; 18: 0x514655c0; 20: 0x514655b8; 22: 0x51465570
+
+## libsg1.so
+.dlsym VA 0x514a31c0 size 16, .dlstr VA 0x514a31d0 size 32  (пар: 2)
+   пара 0: значение 0x514a402c, имя@0x514a31d0 (смещение в .dlstr 0x0) = SG1_SO_VERSION
+   пара 1: значение 0x51467c90, имя@0x514a31e0 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x51467c90 -> возвращает адрес 0x514cce78  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514a4000: 0xffffffff, 0x514005f0, 0x51467ca0, 0x00000000
+.dtors @0x514a4010: 0xffffffff, 0x51400618, 0x51467ca8, 0x00000000
+syscall-заглушек: 51; известные: mmm_ao_open@51467cb0, mmm_ao_cmd@51467cbc, mmm_ao_data@51467cc8, mmm_ao_close@51467cd4, exit@5146caa0, fopen@5146cad0, fclose@5146cadc, fread@5146cae8, fwrite@5146caf4, fseek@5146cb24, ftell@5146cb30, api_install@5146cb8c, api_uninstall@5146cb98, printf@5146cba4, get_count@5146cbb0, malloc@5146cbbc, free@5146cbc8, dlopen@5146cbec, dlclose@5146cbf8, sys_get_max_free@5146cc1c, get_sdram_cap@5146cc28
+api_install вызван из 0x51400600: id=7 таблица=0x514a4020
+   таблица функций (4): 0x514008b8, 0x514008d8, 0x51400940, 0x51476cf0
+   control@0x51400940: команд 23, таблица переходов 0x5146dd24
+   cmd -> обработчик: 0: 0x51400c0c; 1: 0x51400bfc; 2: 0x51400b80; 3: 0x51400b48; 4: 0x51400af0; 5: 0x51400ae0; 6: 0x51400ad0; 7: 0x51400abc; 8: 0x51400aa8; 9,11,19,21: 0x514009c0; 10: 0x51400a88; 12: 0x51400a78; 13: 0x51400a50; 14: 0x51400a40; 15: 0x51400a24; 16: 0x51400a14; 17: 0x514009f4; 18: 0x514009e4; 20: 0x514009dc; 22: 0x5140097c
+
+## libsg2.so
+.dlsym VA 0x514b6bb0 size 16, .dlstr VA 0x514b6bc0 size 32  (пар: 2)
+   пара 0: значение 0x514b7030, имя@0x514b6bc0 (смещение в .dlstr 0x0) = SG1_SO_VERSION
+   пара 1: значение 0x5146e168, имя@0x514b6bd0 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x5146e168 -> возвращает адрес 0x514fe7f0  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514b7000: 0xffffffff, 0x514006a0, 0x5146e178, 0x00000000
+.dtors @0x514b7010: 0xffffffff, 0x514006c8, 0x5146e180, 0x00000000
+syscall-заглушек: 53; известные: mmm_ao_open@5146e188, mmm_ao_cmd@5146e194, mmm_ao_data@5146e1a0, mmm_ao_close@5146e1ac, exit@51472fcc, fopen@51472ffc, fclose@51473008, fread@51473014, fwrite@51473020, fseek@51473050, ftell@5147305c, api_install@514730b8, api_uninstall@514730c4, printf@514730d0, get_count@514730dc, malloc@514730e8, free@514730f4, dlopen@51473118, dlclose@51473124, sys_get_max_free@51473148, get_sdram_cap@51473154
+api_install вызван из 0x514006b0: id=7 таблица=0x514b7024
+   таблица функций (4): 0x51400968, 0x514009b0, 0x51400a18, 0x5147cb38
+   control@0x51400a18: команд 23, таблица переходов 0x51474250
+   cmd -> обработчик: 0: 0x51400d34; 1: 0x51400d24; 2: 0x51400c74; 3: 0x51400c3c; 4: 0x51400be4; 5: 0x51400bd4; 6: 0x51400bc4; 7: 0x51400bb0; 8: 0x51400b9c; 9,11,19,21: 0x51400a98; 10: 0x51400b68; 12: 0x51400b58; 13: 0x51400b30; 14: 0x51400b20; 15: 0x51400b04; 16: 0x51400af4; 17: 0x51400acc; 18: 0x51400abc; 20: 0x51400ab4; 22: 0x51400a54
+
+## libsg3.so
+.dlsym VA 0x514ae120 size 16, .dlstr VA 0x514ae130 size 32  (пар: 2)
+   пара 0: значение 0x514af02c, имя@0x514ae130 (смещение в .dlstr 0x0) = SG1_SO_VERSION
+   пара 1: значение 0x5145bee0, имя@0x514ae140 (смещение в .dlstr 0x10) = get_plugin_info
+get_plugin_info @0x5145bee0 -> возвращает адрес 0x514bf248  (вне образа файла = .bss, заполняется во время работы)
+.ctors @0x514af000: 0xffffffff, 0x514005f0, 0x5145bef0, 0x00000000
+.dtors @0x514af010: 0xffffffff, 0x51400618, 0x5145bef8, 0x00000000
+syscall-заглушек: 53; известные: mmm_ao_open@5145bf00, mmm_ao_cmd@5145bf0c, mmm_ao_data@5145bf18, mmm_ao_close@5145bf24, exit@514606dc, fopen@5146070c, fclose@51460718, fread@51460724, fwrite@51460730, fseek@51460760, ftell@5146076c, api_install@514607c8, api_uninstall@514607d4, printf@514607e0, get_count@514607ec, malloc@514607f8, free@51460804, dlopen@51460828, dlclose@51460834, sys_get_max_free@51460858, get_sdram_cap@51460864
+api_install вызван из 0x51400600: id=7 таблица=0x514af020
+   таблица функций (4): 0x514008b8, 0x514008d8, 0x51400940, 0x5146af88
+   control@0x51400940: команд 23, таблица переходов 0x51461960
+   cmd -> обработчик: 0: 0x51400c0c; 1: 0x51400bfc; 2: 0x51400b80; 3: 0x51400b48; 4: 0x51400af0; 5: 0x51400ae0; 6: 0x51400ad0; 7: 0x51400abc; 8: 0x51400aa8; 9,11,19,21: 0x514009c0; 10: 0x51400a88; 12: 0x51400a78; 13: 0x51400a50; 14: 0x51400a40; 15: 0x51400a24; 16: 0x51400a14; 17: 0x514009f4; 18: 0x514009e4; 20: 0x514009dc; 22: 0x5140097c
+

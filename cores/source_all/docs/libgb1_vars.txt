@@ -1,0 +1,594 @@
+last_time                        unsigned int
+last_free_cap                    int
+time                             unsigned int
+sdram_cap                        unsigned int
+sdramp_max_free_cap              unsigned int
+unit                             int
+tima                             int
+cnt                              int
+unit                             int
+i                                int
+op                               byte
+cbop                             byte
+clen                             int
+acc                              reg
+b                                byte
+w                                word
+unit                             int
+tima                             int
+i                                int
+j                                int
+buf                              byte[4096]
+header                           un32[2] *
+d                                un32
+srl                              int
+i                                int
+buf                              byte[4096]
+header                           un32[2] *
+d                                un32
+srl                              int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+ram_hi                           byte[256]
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+cycles_table                     const const byte[256]
+cb_cycles_table                  const const byte[256]
+zflag_table                      const const byte[256]
+incflag_table                    const const byte[256]
+decflag_table                    const const byte[256]
+swap_table                       const const byte[256]
+daa_table                        const const byte[4096]
+daa_carry_table                  const const byte[64]
+snd                              struct snd
+cpu_pc                           reg
+cpu_sp                           reg
+cpu_bc                           reg
+cpu_de                           reg
+cpu_hl                           reg
+cpu_af                           reg
+cpu_ime                          int
+cpu_ima                          int
+cpu_speed                        int
+cpu_halt                         int
+cpu_div                          int
+cpu_tim                          int
+cpu_lcdc                         int
+cpu_snd                          int
+hw_cgb                           int
+mbc_rombank                      int
+irl                              int
+vrl                              int
+bIsInvalidOpcode                 int
+lcd                              struct lcd
+ver                              int
+sramblock                        int
+iramblock                        int
+vramblock                        int
+hramofs                          int
+hiofs                            int
+palofs                           int
+oamofs                           int
+wavofs                           int
+chnofs                           int
+savchn                           byte[4]
+hw_ilines                        byte
+hw_pad                           byte
+hw_hdma_var                      int
+mbc_model                        int
+mbc_rambank                      int
+mbc_ramsize                      int
+mbc_enableram                    int
+mbc_batt                         int
+rtc_sel                          int
+rtc_regs                         byte[8]
+ram_ibank                        byte[8][4096]
+ram_sbank                        byte[8192] *
+svars                            struct svar[112]
+lcd_oam                          uniOam
+lcd_pal                          byte[128]
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+p                                byte *
+p                                byte *
+p                                byte *
+p                                byte *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+mbc_rmap                         byte *[16]
+mbc_wmap                         byte *[16]
+time_span                        int
+time                             TICKER
+last_time                        TICKER
+skipped_it                       unsigned char
+curr                             TICKER
+seconds_elapsed                  float
+frames_per_sec                   float
+target                           TICKER
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+option_speedlimit                int
+option_autoframeskip             int
+frames_displayed                 unsigned int
+frameskip                        int
+frameskipadjust                  int
+frameskip_counter                int
+last_skipcount0_time             TICKER
+this_frame_base                  TICKER
+warming_up                       int
+frames_since_last_fps            int
+rendered_frames_since_last_fps   int
+game_speed_percent               int
+frames_per_second                int
+skiptable                        const const unsigned char[12][12]
+general_plugin_info              void *[1]
+i                                int
+retVal                           int
+i                                int
+result                           int
+retval                           int
+parg                             emulator_cmd_arg_t *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+ram_hi                           byte[256]
+redraw_flag                      int
+refresh                          int
+bFrameBuffer                     byte *
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+fb_ptr                           byte *
+keystates_P1                     char[22]
+keystates_P2                     char[22]
+P1_key_code_mode                 unsigned int
+P1_key_code                      unsigned char[64]
+P1_key_file_len                  long unsigned int
+fbscanline                       int
+support_key                      int[11]
+keystates                        char[1]
+GB1_SO_VERSION                   const char *
+__dlstrtab_GB1_SO_VERSION        const const char[15]
+__dlsymtab_GB1_SO_VERSION        const struct dll_symbol
+screen_mode                      int
+cpu_snd                          int
+pbBuffer                         unsigned char *
+pbHeader                         unsigned char *
+cpu_lcdc                         int
+bIsInvalidOpcode                 int
+gbcapitbl                        unsigned int[3]
+defaultconfig                    char *[11]
+oldif                            byte
+i                                int
+a                                addr
+cnt                              int
+sa                               addr
+da                               int
+cnt                              int
+sa                               addr
+da                               int
+oldp1                            byte
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+ram_hi                           byte[256]
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+cpu_ime                          int
+cpu_halt                         int
+hw_ilines                        byte
+hw_pad                           byte
+hw_hdma_var                      int
+lcd_oam                          uniOam
+key                              keytable_t *
+key                              keytable_t *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+keytable                         keytable_t[48]
+i                                int
+j                                int
+k                                int
+a                                int
+c                                int
+vram                             byte *
+vram_a                           int
+vram_a1                          int
+cnt                              int
+src                              byte *
+dest                             byte *
+tile                             int *
+cnt                              int
+src                              byte *
+dest                             byte *
+tile                             int *
+a                                un32 *
+cnt                              int
+i                                int
+src                              byte *
+dest                             byte *
+cnt                              int
+i                                int
+src                              byte *
+dest                             byte *
+cnt                              int
+src                              byte *
+dest                             byte *
+tile                             int *
+cnt                              int
+src                              byte *
+dest                             byte *
+tile                             int *
+i                                int
+o                                struct obj *
+vs                               struct vissprite *
+v                                int
+pat                              int
+oy                               byte
+oflags                           byte
+i                                int
+j                                int
+o                                struct obj *
+ts                               struct vissprite[10]
+vs                               struct vissprite *
+v                                int
+pat                              int
+l                                int
+x                                int
+oy                               byte
+oflags                           byte
+i                                int
+x                                int
+pal                              byte
+b                                byte
+ns                               byte
+src                              byte *
+dest                             byte *
+bg                               byte *
+pri                              byte *
+vs                               struct vissprite *
+bgdup                            byte[256]
+i                                int
+cnt                              int
+attr                             int
+base                             int
+tilemap                          byte *
+attrmap                          byte *
+tilebuf                          int *
+wrap                             int *
+i                                int
+cnt                              int
+base                             int
+tilemap                          byte *
+attrmap                          byte *
+tilebuf                          int *
+wrap                             int *
+dest                             byte *
+c                                int
+r                                int
+g                                int
+b                                int
+j                                int
+cmap                             int *
+c                                int
+r                                int
+g                                int
+b                                int
+i                                int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+lcd                              struct lcd
+ram_hi                           byte[256]
+video_mode                       int
+redraw_flag                      int
+fb_w                             int
+fb_h                             int
+fb_pitch                         int
+vdest                            byte *
+scan_wy                          int
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+fbscanline                       int
+scan_vs                          struct vissprite[16]
+sumline                          int
+scan_bg                          int[64]
+scan_wnd                         int[64]
+scan_buf                         byte[256]
+scan_pal1                        byte[128]
+scan_pal2                        un16[64]
+scan_pal4                        un32[64]
+scan_pri                         byte[256]
+scan_ns                          int
+scan_l                           int
+scan_x                           int
+scan_y                           int
+scan_s                           int
+scan_t                           int
+scan_u                           int
+scan_v                           int
+scan_wx                          int
+scan_wt                          int
+scan_wv                          int
+patpix                           byte[4096][8][8]
+patdirty                         byte[1024]
+anydirty                         byte
+scale                            int
+density                          int
+rgb332                           int
+dmg_pal                          int[4][4]
+hw_cgb                           int
+lcd_oam                          uniOam
+wraptable                        int[64]
+cntL                             int
+tilebuf_Func                     функция() *
+spr_enum_Func                    функция() *
+lcd_pal                          byte[128]
+condbits                         const const int[4]
+flag                             int
+old                              byte
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+ram_hi                           byte[256]
+refresh                          int
+bFrameBuffer                     byte *
+vdest                            byte *
+scan_wy                          int
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+cpu_lcdc                         int
+cpu_halt                         int
+hw_ilines                        byte
+hw_hdma_var                      int
+pFile                            FILE *
+romSizeTmp                       byte
+ramSizeTmp                       byte
+len                              int
+c                                int
+d                                byte *
+memEntry                         byte *
+f                                FILE *
+f                                FILE *
+f                                FILE *
+len                              int
+f                                FILE *
+len                              int
+f                                FILE *
+c                                byte
+data                             byte *
+header                           byte *
+tmp_data                         byte[2]
+len                              int
+rlen                             int
+result                           char
+EndLen                           short int
+pbEnd                            unsigned char[128]
+P1_File_Version_No               unsigned char
+P1_key_code_tmp                  unsigned char[64]
+dectypt_key                      unsigned char[32]
+p                                char *
+dot_position                     unsigned char *
+name                             char *
+p                                char *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+P1_key_code_mode                 unsigned int
+P1_key_code                      unsigned char[64]
+P1_key_file_len                  long unsigned int
+Encryption                       char
+HeaderLen                        short int
+pbBuffer                         unsigned char *
+pbHeader                         unsigned char *
+mbc_table                        int[256]
+batt_table                       int[256]
+romsize_table                    int[256]
+ramsize_table                    int[256]
+max_ram                          char[131072]
+romfile                          char *
+sramfile                         char *
+saveprefix                       char *
+romLoaded                        int
+irl                              int
+vrl                              int
+tilebuf_Func                     функция() *
+stat_write_FUNC                  функция(byte) *
+ioreg_read_Func                  функция(byte) *
+ioreg_write_Func                 функция(byte, byte) *
+spr_enum_Func                    функция() *
+hw_cgb                           int
+mbc_type                         int
+mbc_rombank                      int
+mbc_rambank                      int
+mbc_romsize                      int
+mbc_ramsize                      int
+mbc_batt                         int
+rom_bank                         byte[16384] *
+rom_name                         char[1024]
+ram_sbank                        byte[8192] *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+i                                int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+keystates_P1                     char[22]
+support_key                      int[0]
+n                                int
+map                              byte * *
+ha                               byte
+n                                int
+ha                               byte
+n                                int
+ha                               byte
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+lcd                              struct lcd
+ram_hi                           byte[256]
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+mbc_type                         int
+mbc_model                        int
+mbc_rombank                      int
+mbc_rambank                      int
+mbc_romsize                      int
+mbc_ramsize                      int
+mbc_enableram                    int
+mbc_rmap                         byte *[16]
+mbc_wmap                         byte *[16]
+rtc_sel                          int
+rom_bank                         byte[16384] *
+ram_ibank                        byte[8][4096]
+ram_sbank                        byte[8192] *
+hw_hdma_var                      int
+lcd_pal                          byte[128]
+stat_write_FUNC                  функция(byte) *
+lcd_oam                          uniOam
+ioreg_write_Func                 функция(byte, byte) *
+ioreg_read_Func                  функция(byte) *
+i                                int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+block_ptr                        int[1024]
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+pcm                              struct pcm
+stereo                           int
+samplerate                       int
+a                                char *
+d                                char *
+s                                char *
+s                                char *
+i                                int
+i                                int
+argc                             int
+ret                              int
+argv                             char *[128]
+linecopy                         char *
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rccmds                           rccmd_t[20]
+key                              int
+a                                char *
+key                              int
+i                                int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+keybind                          char *[512]
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+r                                int
+d                                int
+d                                int
+s                                int
+l                                int
+r                                int
+f                                int
+n                                int
+i                                int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+pcm                              struct pcm
+snd                              struct snd
+noise7                           byte[16]
+noise15                          byte[4096]
+ram_hi                           byte[256]
+hw_cgb                           int
+cpu_snd                          int
+dmgwave                          byte[16]
+cgbwave                          byte[16]
+sqwave                           byte[4][8]
+freqtab                          int[8]
+ainit                            audiout_init_t
+buffered_sample                  int
+result                           int
+ao_pcm                           audiout_pcm_t
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+lib_ao_handle                    void *
+ao_handle                        void *
+iSoundPause                      int
+iSoundMute                       int
+LastWrite                        long unsigned int
+LastPlay                         long unsigned int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+ram_hi                           byte[256]
+fb_w                             int
+fb_h                             int
+fb_pitch                         int
+vdest                            byte *
+scan_wy                          int
+rawdata_ptr                      char *
+rawdata_ptr_tmp                  char *
+fb_ptr                           byte *
+vmode                            int[3]
+general_plugin_info              int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+__dlstrtab_get_plugin_info       const const char[16]
+__dlsymtab_get_plugin_info       const struct dll_symbol
+i                                unsigned char
+j                                unsigned char
+count                            unsigned char
+t                                unsigned char
+temp_Signature                   unsigned char[20]
+result                           char
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+t                                unsigned char
+index1                           unsigned char
+index2                           unsigned char
+state                            unsigned char *
+counter                          short int
+t                                unsigned char
+x                                unsigned char
+y                                unsigned char
+state                            unsigned char *
+xorIndex                         unsigned char
+counter                          long int
+seedt                            unsigned char[32]
+index1                           char
+index2                           char
+temp                             unsigned char
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+GameFileHeader                   GameFileFormat
+result                           int
+len                              long int
+i                                long int
+seed                             unsigned char[32]
+fpReserved                       unsigned char *
+CRC                              long int
+td_key                           rc4_key
+FileID                           unsigned char[16]
+KeyFile                          KeyFileFormat
+MagicNumber                      long int
+pbBuf                            long unsigned int *
+PageNumber                       int
+File_Ver_No                      unsigned char
+PageNumber                       int
+todd_key                         rc4_key
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+crc_no                           long int
+temp_crc                         long int[5]
+pbOut                            unsigned char[20]
+i                                long int
+j                                long int
+count                            long int
+t                                long int
+pthread_mutex_type_t             enumeration_type
+pthread_share_type_t             enumeration_type
+p                                функция() * *
+__CTOR_LIST__                    функция() *[1]
+__DTOR_LIST__                    функция() *[1]
+p                                функция() * *
+__CTOR_END__                     int
+__DTOR_END__                     int
+__CTOR_LIST__                    функция() *[0]

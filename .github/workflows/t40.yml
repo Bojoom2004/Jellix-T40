@@ -112,6 +112,7 @@ jobs:
           test -s cores/source_all/tools/build_lr_local.sh
           KIT_SRC="$RUNNER_TEMP/jellix-kit/jellix_build_kit/cores/source_all"
           if [ -d "$KIT_SRC/quicknes" ]; then cp -a "$KIT_SRC/quicknes" cores/source_all/; fi
+          if [ -d "$KIT_SRC/nes" ]; then cp -a "$KIT_SRC/nes" cores/source_all/; fi
           if [ -d "$KIT_SRC/third_party/quicknes" ]; then
             mkdir -p cores/source_all/third_party
             cp -a "$KIT_SRC/third_party/quicknes" cores/source_all/third_party/

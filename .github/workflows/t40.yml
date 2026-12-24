@@ -110,14 +110,18 @@ jobs:
             cp -a "$(dirname "$TOOL")/." cores/source_all/tools/
           fi
           test -s cores/source_all/tools/build_lr_local.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("cores/source_all/tools/sdegxx.py")
+          s = p.read_text()
+          s = s.replace(
+              "if not t.probe_flag(sde, env, log, fl):",
+              "if fl == '-fno-threadsafe-statics' or (hasattr(t, 'probe_flag') and not t.probe_flag(sde, env, log, fl)):"
+          )
+          p.write_text(s)
+          PY
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
-      - name: Inspect C++ flag probe compatibility
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,180p' cores/source_all/tools/sdegxx.py
-          grep -n '^def .*flag\|^def probe\|^def run' toolchain/T40_new/scripts/t40m.py
       - name: Build NES libretro core with T40
         shell: bash
         run: |

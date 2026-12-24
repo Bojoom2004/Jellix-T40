@@ -1,0 +1,118 @@
+[421275] === jellix emulator start === v1.39
+[421293] argv[0]=/mnt/card/jellix/emulator.app
+[421305] argv[1]=--core
+[421323] argv[2]=/mnt/card/jellix/cores/nes_qn.so
+[421329] argv[3]=--rom
+[421335] argv[4]=/mnt/card/game/nes/1.nes
+[421781] applib_init 1
+[421788] window 78
+[421800] emu.cfg: mode=1 ahead=1 slice=40 view=-1 zerocopy=1 ddr=1 clk=-1..-1
+[421858] display thread started
+[421864] fbout: /dev/fb вывод включён 0
+[421875] raw keys rc 1
+[421881] clk set rc 0
+[421888] clk after set: corepll=444 cclk=444 sclk=222 pclk=37 level=27
+[421894] ddr: type=0(rc 0) cur=9(rc 0)
+[421900] ddr set 9 rc 0
+[421917] screen up
+[421925] mb fbo slot -> 0x10805000
+[422075] mb fbo ms per 8 frames(300KB): wr16=30 wr32=23 memcpy=47 rd32=19 wr32x4=24
+[422087] mb flag 0x4 -> 0x0
+[422094] mb flag 0x6 -> 0xa3766000
+[423337] mb 0x6 ms: seqU=314 rndU=405 seqC=66 rndC=401 wrC=30 wrU=17 (8x1MB rd, 4x1MB wr)
+[423343] mb done
+[423349] /mnt/card/game/nes/1.nes
+[423361] rom bytes 24592
+[423367] rom via sys_mem 0
+[423452] dlopen /mnt/card/jellix/cores/nes_qn.so -> 0x8041cb00
+[423459] dlsym get_api 1363249000
+[423466] api ptr 1363430624
+[423487] core NES 256x240 fps=60 mem=3145728
+[423500] mem alloc 2203471872
+[423507] mem via sys_mem 2
+[423515] init rc 0
+[423521] core options 6
+[423528]   opt frameskip=0 [0|1|2|3]
+[423534]   opt skip_next=0 [0|1]
+[423540]   opt sprite_limit=8 [8|unlimited]
+[423547]   opt equalizer=nes [nes|famicom|tv|flat]
+[423553]   opt overscan=off [off|crop8]
+[423560]   opt audio=on [on|off]
+[423568] opt set skip_next=1 rc=0
+[423575] opt set overscan=crop8 rc=0
+[423581] opt set equalizer=nes rc=0
+[423587] opt set frameskip=3 rc=0
+[423595] core options applied 4
+[423608] autoskip on, max 3
+[423615] frame_new export 0
+[423621] bars every 1
+[423627] fps hud 1
+[423635] core[1] NES: heap peak after load 283832 of 3145792
+[423641] load rc 0
+[423647] info after load: fps=60 rate=22050
+[423758] audio thread started
+[423764] audio open rc 0
+[423794] msg_serv 4036 via msg_serv.app ok reply.type=0 c0=0
+[423800] key server off rc 0
+[423807] keydev thread rc 0
+[423814] pthread_create rc 0
+[423821] timer 2
+[423814] emu thread started
+[423832] running
+[423841] message loop
+[423868] geometry src 256x224 -> 480x320 at 0,0 view=2
+[423905] first frame drawn
+[428784] perf 5s: logic=296 shown=197 drop=0 core=935ms audio=106ms scale=817ms present=1254ms idle=218ms maxfr=52ms ticks=159 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[428790] perf2: fix=0 draw=16 pre=0 screen=1228 bars=0 hud=0 aur=1 adr=0
+[428796] perf3: rend=296/935ms(max 6) skip=0/0ms(max 0) amp=15975 ablk=101 amin=1 agap=115ms(max 115)
+[428803] perf4: ioctl n=196 avg=24ms min=0 max=26 | emu waits slot=1228ms
+[428809] frames total 296
+[428894] mode1 flag cleared (thread ok)
+[433813] perf 5s: logic=301 shown=199 drop=0 core=829ms audio=63ms scale=793ms present=1514ms idle=201ms maxfr=50ms ticks=157 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[433819] perf2: fix=0 draw=0 pre=18 screen=1494 bars=0 hud=18 aur=2 adr=0
+[433826] perf3: rend=301/829ms(max 5) skip=0/0ms(max 0) amp=17930 ablk=104 amin=1 agap=102ms(max 102)
+[433833] perf4: ioctl n=200 avg=25ms min=15 max=53 | emu waits slot=1493ms
+[433839] frames total 597
+[438813] perf 5s: logic=300 shown=200 drop=0 core=796ms audio=34ms scale=778ms present=1462ms idle=200ms maxfr=30ms ticks=154 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[438819] perf2: fix=0 draw=1 pre=12 screen=1447 bars=0 hud=11 aur=2 adr=0
+[438826] perf3: rend=300/796ms(max 5) skip=0/0ms(max 0) amp=15263 ablk=105 amin=1 agap=0ms(max 0)
+[438832] perf4: ioctl n=199 avg=24ms min=9 max=26 | emu waits slot=1446ms
+[438838] frames total 897
+[443823] perf 5s: logic=301 shown=199 drop=0 core=770ms audio=73ms scale=773ms present=1412ms idle=201ms maxfr=40ms ticks=152 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[443830] perf2: fix=0 draw=1 pre=6 screen=1401 bars=0 hud=6 aur=3 adr=0
+[443836] perf3: rend=301/770ms(max 5) skip=0/0ms(max 0) amp=16028 ablk=104 amin=1 agap=94ms(max 94)
+[443842] perf4: ioctl n=199 avg=25ms min=14 max=53 | emu waits slot=1401ms
+[443849] frames total 1198
+[448833] perf 5s: logic=300 shown=200 drop=0 core=768ms audio=118ms scale=770ms present=1354ms idle=207ms maxfr=20ms ticks=149 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[448839] perf2: fix=0 draw=2 pre=10 screen=1341 bars=0 hud=9 aur=3 adr=0
+[448846] perf3: rend=300/768ms(max 7) skip=0/0ms(max 0) amp=15645 ablk=105 amin=1 agap=0ms(max 0)
+[448858] perf4: ioctl n=201 avg=24ms min=7 max=26 | emu waits slot=1340ms
+[448865] frames total 1498
+[453862] perf 5s: logic=302 shown=201 drop=0 core=883ms audio=40ms scale=718ms present=1372ms idle=208ms maxfr=21ms ticks=159 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[453869] perf2: fix=0 draw=1 pre=21 screen=1348 bars=0 hud=20 aur=4 adr=0
+[453875] perf3: rend=302/883ms(max 5) skip=0/0ms(max 0) amp=13088 ablk=104 amin=1 agap=49ms(max 49)
+[453882] perf4: ioctl n=201 avg=24ms min=8 max=27 | emu waits slot=1348ms
+[453888] frames total 1800
+[458863] perf 5s: logic=300 shown=200 drop=0 core=908ms audio=20ms scale=693ms present=1519ms idle=203ms maxfr=31ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[458869] perf2: fix=0 draw=1 pre=25 screen=1493 bars=0 hud=25 aur=6 adr=0
+[458875] perf3: rend=300/908ms(max 5) skip=0/0ms(max 0) amp=7766 ablk=104 amin=1 agap=174ms(max 112)
+[458882] perf4: ioctl n=199 avg=24ms min=8 max=26 | emu waits slot=1492ms
+[458888] frames total 2100
+[463872] perf 5s: logic=300 shown=200 drop=0 core=907ms audio=16ms scale=665ms present=1418ms idle=203ms maxfr=21ms ticks=159 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[463879] perf2: fix=0 draw=1 pre=28 screen=1388 bars=0 hud=26 aur=6 adr=0
+[463885] perf3: rend=300/907ms(max 5) skip=0/0ms(max 0) amp=15459 ablk=105 amin=1 agap=0ms(max 0)
+[463892] perf4: ioctl n=201 avg=24ms min=12 max=26 | emu waits slot=1387ms
+[463898] frames total 2400
+[468873] perf 5s: logic=301 shown=200 drop=0 core=926ms audio=41ms scale=731ms present=1345ms idle=200ms maxfr=21ms ticks=153 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[468879] perf2: fix=0 draw=4 pre=35 screen=1305 bars=0 hud=35 aur=6 adr=0
+[468885] perf3: rend=301/926ms(max 5) skip=0/0ms(max 0) amp=15373 ablk=104 amin=1 agap=0ms(max 0)
+[468892] perf4: ioctl n=199 avg=24ms min=7 max=26 | emu waits slot=1304ms
+[468899] frames total 2701
+[469168] pause menu
+[469771] quit requested
+[469792] emu thread ended
+[469801] loop ended
+[469842] msg_serv 4036 via msg_serv.app ok reply.type=0 c0=0
+[469848] key server on rc 0
+[469854] ddr restore rc 0
+[469945] === jellix emulator end ===

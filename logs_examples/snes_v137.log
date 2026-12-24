@@ -1,0 +1,139 @@
+[8060] === jellix emulator start === v1.37
+[8078] argv[0]=/mnt/card/jellix/emulator.app
+[8090] argv[1]=--core
+[8129] argv[2]=/mnt/card/jellix/cores/snes.so
+[8141] argv[3]=--rom
+[8147] argv[4]=/mnt/card/game/sfc/Super Mario All-Stars (Europe).sfc
+[8567] applib_init 1
+[8574] window 78
+[8585] emu.cfg: mode=1 ahead=1 slice=40 view=-1 zerocopy=1 ddr=1 clk=-1..-1
+[8635] fbout: /dev/fb вывод включён 0
+[8648] raw keys rc 1
+[8654] clk set rc 0
+[8660] clk after set: corepll=444 cclk=444 sclk=222 pclk=37 level=27
+[8667] ddr: type=0(rc 0) cur=9(rc 0)
+[8673] ddr set 9 rc 0
+[8689] screen up
+[8695] /mnt/card/game/sfc/Super Mario All-Stars (Europe).sfc
+[8836] rom bytes 2097152
+[8842] rom via sys_mem 2
+[9130] dlopen /mnt/card/jellix/cores/snes.so -> 0x8041ca40
+[9137] dlsym get_api 1363161840
+[9143] api ptr 1363763648
+[9166] core SNES 256x224 fps=60 mem=20971520
+[9188] mem alloc 2187313152
+[9194] mem via sys_mem 2
+[9261] init rc 0
+[9268] core options 7
+[9274]   opt snes9x2002_frameskip=disabled [disabled|auto|auto_threshold|fixed_interval]
+[9280]   opt snes9x2002_frameskip_threshold=33 [15|18|21|24|27|30|33|36|39|42|45|48|51|54|57|60]
+[9287]   opt snes9x2002_frameskip_interval=1 [0|1|2|3|4|5|6|7|8|9|10]
+[9293]   opt snes9x2002_transparency=enabled [disabled|enabled]
+[9299]   opt snes9x2002_low_pass_filter=disabled [disabled|enabled]
+[9306]   opt snes9x2002_low_pass_range=60 [5|10|15|20|25|30|35|40|45|50|55|60|65|70|75|80|85|90|95]
+[9312]   opt snes9x2002_overclock_cycles=disabled [disabled|compatible|max]
+[9321] opt set snes9x2002_low_pass_filter=disabled rc=0
+[9327] opt set snes9x2002_transparency=enabled rc=0
+[9333] opt set snes9x2002_frameskip=auto_threshold rc=0
+[9340] opt set snes9x2002_frameskip_threshold=30 rc=0
+[9346] opt set snes9x2002_frameskip_interval=4 rc=0
+[9353] core options applied 5
+[9359] autoskip on, max 3
+[9365] frame_new export 1
+[9372] bars every 1
+[9379] fps hud 1
+[9587] load rc 0
+[9594] info after load: fps=60 rate=32040
+[9603] sram loaded bytes 8192
+[9703] audio thread started
+[9710] audio open rc 0
+[9776] msg_serv 4036 via msg_serv.app ok reply.type=0 c0=0
+[9783] key server off rc 0
+[9790] keydev thread rc 0
+[9797] pthread_create rc 0
+[9804] timer 2
+[9797] emu thread started
+[9815] running
+[9824] message loop
+[9857] geometry src 256x224 -> 480x320 at 0,0 view=2
+[9900] first frame drawn
+[10476] autoskip up 1
+[10644] geometry src 256x239 -> 480x320 at 0,0 view=2
+[11886] autoskip down 0
+[14771] perf 5s: logic=295 shown=152 drop=0 core=2425ms audio=100ms scale=586ms present=391ms idle=220ms maxfr=80ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[14777] perf2: fix=0 draw=20 pre=10 screen=341 bars=0 hud=10 aur=1 adr=18
+[14784] perf3: rend=250/2242ms(max 22) skip=45/183ms(max 29) amp=4230 ablk=99 amin=1 agap=105ms(max 105)
+[14790] frames total 295
+[14917] mode1 flag cleared (thread ok)
+[18134] autoskip up 1
+[19780] perf 5s: logic=301 shown=145 drop=0 core=2981ms audio=96ms scale=571ms present=126ms idle=205ms maxfr=76ms ticks=163 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[19787] perf2: fix=0 draw=0 pre=8 screen=117 bars=0 hud=8 aur=1 adr=38
+[19793] perf3: rend=250/2756ms(max 22) skip=51/225ms(max 10) amp=11354 ablk=105 amin=4 agap=0ms(max 0)
+[19799] frames total 596
+[24783] perf 5s: logic=301 shown=148 drop=0 core=2539ms audio=90ms scale=585ms present=96ms idle=369ms maxfr=64ms ticks=162 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[24789] perf2: fix=0 draw=0 pre=15 screen=79 bars=0 hud=14 aur=1 adr=59
+[24796] perf3: rend=150/1629ms(max 17) skip=151/910ms(max 23) amp=16124 ablk=104 amin=3 agap=0ms(max 0)
+[24802] frames total 897
+[29785] perf 5s: logic=300 shown=150 drop=0 core=3246ms audio=104ms scale=569ms present=26ms idle=309ms maxfr=34ms ticks=158 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[29797] perf2: fix=0 draw=1 pre=6 screen=19 bars=0 hud=6 aur=1 adr=78
+[29804] perf3: rend=150/2146ms(max 21) skip=150/1100ms(max 10) amp=13549 ablk=105 amin=4 agap=0ms(max 0)
+[29810] frames total 1197
+[34813] perf 5s: logic=301 shown=150 drop=0 core=3036ms audio=98ms scale=574ms present=24ms idle=355ms maxfr=34ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[34822] perf2: fix=0 draw=0 pre=5 screen=18 bars=0 hud=5 aur=1 adr=98
+[34829] perf3: rend=151/2043ms(max 21) skip=150/993ms(max 14) amp=11568 ablk=105 amin=4 agap=0ms(max 0)
+[34836] frames total 1498
+[39822] perf 5s: logic=301 shown=149 drop=0 core=3249ms audio=93ms scale=569ms present=22ms idle=325ms maxfr=42ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[39829] perf2: fix=0 draw=0 pre=5 screen=17 bars=0 hud=5 aur=1 adr=118
+[39835] perf3: rend=150/2126ms(max 19) skip=151/1123ms(max 11) amp=12165 ablk=105 amin=4 agap=0ms(max 0)
+[39842] frames total 1799
+[44822] perf 5s: logic=300 shown=149 drop=0 core=3010ms audio=106ms scale=554ms present=25ms idle=376ms maxfr=37ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[44828] perf2: fix=0 draw=0 pre=7 screen=18 bars=0 hud=7 aur=1 adr=138
+[44835] perf3: rend=150/1936ms(max 18) skip=150/1074ms(max 34) amp=14288 ablk=104 amin=4 agap=0ms(max 0)
+[44841] frames total 2099
+[49822] perf 5s: logic=300 shown=149 drop=0 core=2852ms audio=86ms scale=569ms present=29ms idle=355ms maxfr=35ms ticks=153 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[49828] perf2: fix=0 draw=1 pre=6 screen=21 bars=0 hud=6 aur=1 adr=159
+[49835] perf3: rend=150/1899ms(max 17) skip=150/953ms(max 10) amp=10814 ablk=104 amin=4 agap=0ms(max 0)
+[49841] frames total 2399
+[54841] perf 5s: logic=301 shown=150 drop=0 core=3002ms audio=81ms scale=556ms present=39ms idle=349ms maxfr=37ms ticks=158 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[54848] perf2: fix=0 draw=1 pre=9 screen=26 bars=0 hud=8 aur=1 adr=178
+[54854] perf3: rend=151/1996ms(max 17) skip=150/1006ms(max 13) amp=16275 ablk=105 amin=4 agap=0ms(max 0)
+[54861] frames total 2700
+[59841] perf 5s: logic=299 shown=146 drop=0 core=3137ms audio=113ms scale=556ms present=18ms idle=276ms maxfr=45ms ticks=155 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[59848] perf2: fix=0 draw=0 pre=3 screen=14 bars=0 hud=3 aur=1 adr=198
+[59854] perf3: rend=149/2080ms(max 19) skip=150/1057ms(max 13) amp=16443 ablk=104 amin=4 agap=0ms(max 0)
+[59861] frames total 2999
+[64842] perf 5s: logic=301 shown=148 drop=0 core=3022ms audio=117ms scale=545ms present=34ms idle=316ms maxfr=49ms ticks=158 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[64848] perf2: fix=0 draw=1 pre=11 screen=20 bars=0 hud=9 aur=1 adr=219
+[64855] perf3: rend=151/2084ms(max 17) skip=150/938ms(max 11) amp=13385 ablk=105 amin=4 agap=0ms(max 0)
+[64861] frames total 3300
+[69842] perf 5s: logic=300 shown=150 drop=0 core=3120ms audio=87ms scale=558ms present=31ms idle=291ms maxfr=31ms ticks=157 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[69848] perf2: fix=0 draw=2 pre=10 screen=18 bars=0 hud=10 aur=1 adr=239
+[69855] perf3: rend=150/2134ms(max 18) skip=150/986ms(max 11) amp=17969 ablk=104 amin=4 agap=0ms(max 0)
+[69861] frames total 3600
+[74852] perf 5s: logic=300 shown=140 drop=0 core=3502ms audio=87ms scale=521ms present=55ms idle=198ms maxfr=59ms ticks=154 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[74858] perf2: fix=0 draw=1 pre=10 screen=43 bars=0 hud=10 aur=1 adr=258
+[74865] perf3: rend=150/2328ms(max 41) skip=150/1174ms(max 13) amp=15132 ablk=105 amin=4 agap=0ms(max 0)
+[74871] frames total 3900
+[79855] perf 5s: logic=301 shown=147 drop=0 core=3244ms audio=119ms scale=540ms present=35ms idle=269ms maxfr=43ms ticks=159 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[79861] perf2: fix=0 draw=1 pre=8 screen=25 bars=0 hud=7 aur=1 adr=279
+[79868] perf3: rend=150/2154ms(max 18) skip=151/1090ms(max 12) amp=15894 ablk=104 amin=4 agap=0ms(max 0)
+[79875] frames total 4201
+[84881] perf 5s: logic=301 shown=151 drop=0 core=3113ms audio=102ms scale=564ms present=32ms idle=333ms maxfr=28ms ticks=161 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[84887] perf2: fix=0 draw=0 pre=11 screen=20 bars=0 hud=10 aur=1 adr=299
+[84894] perf3: rend=151/2089ms(max 17) skip=150/1024ms(max 10) amp=10177 ablk=105 amin=4 agap=0ms(max 0)
+[84900] frames total 4502
+[89880] perf 5s: logic=300 shown=149 drop=0 core=3109ms audio=83ms scale=562ms present=29ms idle=332ms maxfr=37ms ticks=159 view=2 480x320 mode=1 clk=444/444/222 lvl=27
+[89890] perf2: fix=0 draw=2 pre=7 screen=18 bars=0 hud=6 aur=1 adr=319
+[89896] perf3: rend=150/2089ms(max 20) skip=150/1020ms(max 11) amp=14193 ablk=105 amin=4 agap=0ms(max 0)
+[89903] frames total 4802
+[90510] sram unchanged: not written
+[90516] pause menu
+[91140] sram unchanged: not written
+[91146] quit requested
+[91167] emu thread ended
+[91173] loop ended
+[91214] msg_serv 4036 via msg_serv.app ok reply.type=0 c0=0
+[91220] key server on rc 0
+[91226] sram unchanged: not written
+[91233] ddr restore rc 0
+[91317] === jellix emulator end ===

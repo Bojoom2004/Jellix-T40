@@ -141,6 +141,7 @@ jobs:
           . "$JX_SRC/manifests/nes_qn.conf"
           SRCS_ABS=()
           for src in $SRCS; do SRCS_ABS+=("$JX_SRC/$src"); done
+          cd "$JX_SRC"
           bash "$JX_SRC/tools/build_core_cpp.sh" "$NAME" "$CPP_SRCS" "${SRCS_ABS[@]}"
           test -s "$JX_OUT/$NAME.so"
           file "$JX_OUT/$NAME.so"

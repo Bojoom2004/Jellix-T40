@@ -45,3 +45,6 @@ void *jx_alias_memset(void *d, int c, size_t n) { return jx_memset(d, c, n); }
 void *jx_alias_memmove(void *d, const void *s, size_t n) { return jx_memmove(d, s, n); }
 int jx_alias_memcmp(const void *x, const void *y, size_t n) { return jx_memcmp(x, y, n); }
 #endif
+
+/* Native cores without explicit frame-generation tracking always expose a fresh frame after run_frame(). */
+__attribute__((weak)) int jx_core_frame_new(void) { return 1; }

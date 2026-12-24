@@ -131,13 +131,6 @@ jobs:
           PY
           find cores/source_all/tools -maxdepth 1 -type f -printf '%f\\n' | sort
 
-      - name: Inspect QuickNES adapter symbols
-        shell: bash
-        run: |
-          set -euxo pipefail
-          sed -n '1,260p' cores/source_all/quicknes/jx_core_quicknes.cpp
-          grep -n -E 'retro_|malloc|free|jx_libc_peak|sample_rate' cores/source_all/core/jx_libretro.c
-          sed -n '1,200p' cores/source_all/core/jx_libc.c
       - name: Build NES libretro core with T40
         shell: bash
         run: |
@@ -147,7 +140,6 @@ jobs:
           export JX_OUT="$GITHUB_WORKSPACE/out/cores_nes_qn"
           export JX_PROFILE=fast
           export JX_DATA=0x514a0000
-          export JX_EXTRA="--cflag=-I$JX_SRC/third_party/gpsp/libretro/libretro-common/include"
           . "$JX_SRC/manifests/nes_qn.conf"
           SRCS_ABS=()
           for src in $SRCS; do SRCS_ABS+=("$JX_SRC/$src"); done

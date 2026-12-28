@@ -21,3 +21,5 @@ jobs:
 # trigger checksum diagnostics
 
 # inspect toolchain archive
+
+# scan SDK compression routines

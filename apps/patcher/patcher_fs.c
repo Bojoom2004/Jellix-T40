@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <stdarg.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <dirent.h>
@@ -19,7 +20,34 @@
 #define BACKUP_DISK "/mnt/card/bekp/diska"
 #define BACKUP_MANAGER "/mnt/card/bekp/manager.app.bak"
 
+
 static char copy_buffer[COPY_BUF_SIZE];
+
+void patcher_log(const char *format, ...)
+{
+    char line[512];
+    va_list ap;
+    int fd;
+    int n;
+    const char *paths[] = { "/mnt/card/patcher.log", "/mnt/diska/patcher.log" };
+    int i;
+    va_start(ap, format);
+    n = vsnprintf(line, sizeof(line) - 2, format, ap);
+    va_end(ap);
+    if (n < 0) return;
+    if (n > (int)sizeof(line) - 3) n = (int)sizeof(line) - 3;
+    line[n++] = '\\n';
+    for (i = 0; i < 2; ++i) {
+        fd = open(paths[i], O_WRONLY | O_CREAT | O_APPEND, 0644);
+        if (fd >= 0) {
+            (void)write(fd, line, (size_t)n);
+            close(fd);
+            return;
+        }
+    }
+    printf("PATCHER LOG ERROR: cannot open SD or internal log (errno=%d)\\n", errno);
+}
+
 
 static void report_error(const char *where)
 {
@@ -381,31 +409,41 @@ cleanup:
 
 int patcher_backup_and_patch(void)
 {
+    patcher_log("START backup_and_patch");
     if (mkdir(BACKUP_DIR, 0755) != 0 && errno != EEXIST) {
+        patcher_log("FAIL mkdir %s errno=%d", BACKUP_DIR, errno);
         report_error(BACKUP_DIR);
         return -1;
     }
 
+    patcher_log("BEGIN copy tree /mnt/diska -> %s", BACKUP_DISK);
     if (copy_directory("/mnt/diska", BACKUP_DISK) != 0) {
+        patcher_log("FAIL copy tree errno=%d", errno);
         printf("Full disk backup failed; cleaning partial backup\n");
         remove_tree(BACKUP_DIR);
         return -1;
     }
 
+    patcher_log("DONE copy tree; copy manager backup");
     if (copy_file(MANAGER_PATH, BACKUP_MANAGER) != 0) {
+        patcher_log("FAIL manager backup errno=%d", errno);
         printf("Separate manager backup failed; backup retained\n");
         return -1;
     }
 
+    patcher_log("DONE manager backup; patch manager");
     if (patch_manager() != 0) {
+        patcher_log("FAIL patch_manager errno=%d", errno);
         printf("Patch failed; original manager backup retained\n");
         return -1;
     }
+    patcher_log("SUCCESS backup and patch completed");
     return 0;
 }
 
 int patcher_restore(void)
 {
+    patcher_log("START restore");
     struct stat status;
 
     if (stat(BACKUP_MANAGER, &status) != 0 ||
@@ -414,7 +452,9 @@ int patcher_restore(void)
         errno = ENOENT;
         return -1;
     }
-    return copy_file(BACKUP_MANAGER, MANAGER_PATH);
+    if (copy_file(BACKUP_MANAGER, MANAGER_PATH) != 0) { patcher_log("FAIL restore errno=%d", errno); return -1; }
+    patcher_log("SUCCESS restore");
+    return 0;
 }
 
 int patcher_delete_backup(void)

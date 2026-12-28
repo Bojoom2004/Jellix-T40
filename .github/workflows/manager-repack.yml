@@ -1,4 +1,4 @@
-name: Rebuild manager.app for Jellix patcher
+name: Build fixed Jellix manager patcher
 on:
   push:
     branches: [manager-repack-work]
@@ -6,22 +6,50 @@ on:
 permissions:
   contents: read
 jobs:
-  repack:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Reconstruct and patch the stock manager ELF
+      - name: Install legacy MIPS compiler runtime
         run: |
           set -euxo pipefail
-          python tools/repack_manager.py --out out/manager
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y build-essential file unzip zip python3 libc6-i386 libstdc++6:i386 zlib1g:i386
+      - name: Assemble and extract T40 toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          if [ ! -d toolchain/T40_new/toolchain/06.61 ]; then
+            cat toolchain_T40.zip.part00 toolchain_T40.zip.part01 toolchain_T40.zip.part02 > /tmp/toolchain_T40.zip
+            unzip -t /tmp/toolchain_T40.zip
+            unzip -oq /tmp/toolchain_T40.zip -d .
+          fi
+          test -d toolchain/T40_new/toolchain/06.61
+          find toolchain/T40_new -type f -name '*.sh' -exec chmod +x {} +
+          sudo ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
+          test -x /usr/local/sde6/bin/sde-gcc
+      - name: Reconstruct and patch stock manager ELF
+        run: |
+          set -euxo pipefail
+          python3 tools/repack_manager.py --out out/manager
           file out/manager/manager_patched.app
-          readelf -h -l -S out/manager/manager_patched.app
           readelf --lint -h -l -S out/manager/manager_patched.app
-      - name: Upload reconstructed manager and embedded data
+      - name: Build patcher.app with T40 SDK
+        run: |
+          set -euxo pipefail
+          sudo bash scripts/build_patcher.sh
+          test -s out/patcher/patcher.app
+          file out/patcher/patcher.app
+          readelf -h -l -S out/patcher/patcher.app
+      - name: Upload final binaries
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: manager-rebuilt
-          path: out/manager/**
+          name: jellix-patcher-fixed
+          path: |
+            out/patcher/patcher.app
+            out/manager/manager_patched.app
+            out/manager/manager_original.bin
+          if-no-files-found: error

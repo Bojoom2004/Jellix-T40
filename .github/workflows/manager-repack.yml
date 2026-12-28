@@ -19,3 +19,5 @@ jobs:
           path: manager-inspect.txt
 
 # trigger checksum diagnostics
+
+# inspect toolchain archive

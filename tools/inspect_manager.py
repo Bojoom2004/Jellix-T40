@@ -39,3 +39,9 @@ print("BCompr table raw",data[0xa588:0xa5c8].hex())
 print("BCompr table u32", [hex(x) for x in struct.unpack_from("<16I",data,0xa588)])
 print("Checksum raw",data[0xa5c8:0xa5d0].hex(),"u32",[hex(x) for x in struct.unpack_from("<2I",data,0xa5c8)])
 print("Raw around streams",[(hex(x),data[x:x+24].hex()) for x in (0x45c,0xeba,0x16d3,0x1b62)])
+
+import binascii
+stored=struct.unpack_from("<I",data,0xa5cc)[0]
+print("CRC stored",hex(stored))
+for label,blob in [("raw",data),("raw_without_crc",data[:0xa5cc]+data[0xa5d0:]),("mem",mem),("mem_no_bss",mem[:0x3034]),("first_load",mem[:0x2838]),("concat_blocks",b"".join(zlib.decompress(data[o:o+c]) for a,o,u,c in struct.iter_unpack("<4I",data[0xa588:0xa5c8]))),("all_data",data[0x80:0x28b8])]:
+ print("CRC",label,hex(zlib.crc32(blob)&0xffffffff), "sum",hex(sum(blob)&0xffffffff))

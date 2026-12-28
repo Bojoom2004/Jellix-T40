@@ -19,8 +19,6 @@ permissions:
 jobs:
   t40-build:
     runs-on: ubuntu-22.04
-    container:
-      image: ubuntu:22.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -34,9 +32,9 @@ jobs:
       - name: Install host compatibility and utilities
         run: |
           set -eux
-          dpkg --add-architecture i386
-          apt-get update
-          apt-get install -y build-essential file unzip zip python3 sudo libc6-i386 libstdc++6:i386 zlib1g:i386
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y build-essential file unzip zip python3 libc6-i386 libstdc++6:i386 zlib1g:i386
 
       - name: Assemble and extract T40 into repository workspace
         shell: bash

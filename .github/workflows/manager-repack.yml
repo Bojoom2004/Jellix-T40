@@ -53,3 +53,5 @@ jobs:
             out/manager/manager_patched.app
             out/manager/manager_original.bin
           if-no-files-found: error
+
+# Rebuild after patcher diagnostic fix.

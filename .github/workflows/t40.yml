@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euxo pipefail
           test -d toolchain/T40_new/toolchain/06.61
-          ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
+          sudo ln -sfn "$GITHUB_WORKSPACE/toolchain/T40_new/toolchain/06.61" /usr/local/sde6
           test -L /usr/local/sde6
           readlink -f /usr/local/sde6
 

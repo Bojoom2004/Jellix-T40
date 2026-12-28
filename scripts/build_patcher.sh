@@ -20,3 +20,5 @@ python3 "$JX_T40/scripts/t40m.py" \
   -D JX_TARGET_ACT
 test -s "$OUT/patcher/patcher.app"
 file "$OUT/patcher/patcher.app"
+
+# Rebuild after executable-mode preservation change.

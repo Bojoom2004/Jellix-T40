@@ -45,3 +45,22 @@ stored=struct.unpack_from("<I",data,0xa5cc)[0]
 print("CRC stored",hex(stored))
 for label,blob in [("raw",data),("raw_without_crc",data[:0xa5cc]+data[0xa5d0:]),("mem",mem),("mem_no_bss",mem[:0x3034]),("first_load",mem[:0x2838]),("concat_blocks",b"".join(zlib.decompress(data[o:o+c]) for a,o,u,c in struct.iter_unpack("<4I",data[0xa588:0xa5c8]))),("all_data",data[0x80:0x28b8])]:
  print("CRC",label,hex(zlib.crc32(blob)&0xffffffff), "sum",hex(sum(blob)&0xffffffff))
+
+from pathlib import Path
+import zipfile,io
+parts=[Path(x) for x in ("toolchain_T40.zip.part00","toolchain_T40.zip.part01","toolchain_T40.zip.part02")]
+if all(p.exists() for p in parts):
+ archive=b"".join(p.read_bytes() for p in parts)
+ print("T40_ARCHIVE_BYTES",len(archive))
+ zf=zipfile.ZipFile(io.BytesIO(archive))
+ matches=[n for n in zf.namelist() if "t40m.py" in n.lower() or "pack" in n.lower() or "compress" in n.lower()]
+ print("PACK_FILES",matches[:100])
+ for n in matches:
+  if n.lower().endswith((".py",".c",".h",".sh")):
+   txt=zf.read(n).decode("utf-8","replace")
+   if any(k in txt.lower() for k in ("bcompr","acrc","__chksum","zlib.compress")):
+    print("SOURCE_MATCH",n)
+    lines=txt.splitlines()
+    for i,line in enumerate(lines):
+     if any(k in line.lower() for k in ("bcompr","acrc","__chksum","zlib.compress")):
+      print("\n".join(f"{j+1}: {lines[j]}" for j in range(max(0,i-3),min(len(lines),i+5))))

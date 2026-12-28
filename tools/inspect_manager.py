@@ -127,3 +127,12 @@ for label,blob in crc_inputs:
 for label,value in variants:
  if value==stored: print("CRC_MATCH",label,hex(value))
 print("CRC_VARIANT_EXAMPLES",[(x,hex(v)) for x,v in variants[:16]])
+
+try:
+ zraw=get("manager.app.zip")
+ zobj=zipfile.ZipFile(io.BytesIO(zraw))
+ print("MANAGER_ZIP",len(zraw),[(x.filename,x.file_size,x.compress_size,x.compress_type) for x in zobj.infolist()])
+ for x in zobj.infolist():
+  if x.filename.endswith("manager.app"):
+   inner=zobj.read(x);print("ZIP_INNER_MANAGER",len(inner),hashlib.sha256(inner).hexdigest(),"same",inner==data,"header",inner[:32].hex())
+except Exception as e: print("MANAGER_ZIP_ERROR",repr(e))

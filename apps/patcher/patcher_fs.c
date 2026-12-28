@@ -454,18 +454,51 @@ int patcher_backup_and_patch(void)
     return 0;
 }
 
+static int backup_manager_is_valid(void)
+{
+    int fd;
+    struct stat status;
+    unsigned char *buffer;
+    int valid = 0;
+
+    fd = open(BACKUP_MANAGER, O_RDONLY);
+    if (fd < 0)
+        return 0;
+    if (fstat(fd, &status) != 0 ||
+        !S_ISREG(status.st_mode) ||
+        status.st_size != (off_t)manager_original_blob_size) {
+        close(fd);
+        return 0;
+    }
+
+    buffer = (unsigned char *)malloc(manager_original_blob_size);
+    if (buffer == NULL) {
+        close(fd);
+        return 0;
+    }
+    if (read_all(fd, buffer, manager_original_blob_size) == 0 &&
+        memcmp(buffer, manager_original_blob, manager_original_blob_size) == 0)
+        valid = 1;
+
+    free(buffer);
+    close(fd);
+    return valid;
+}
+
 int patcher_restore(void)
 {
     patcher_log("START restore");
-    struct stat status;
 
-    if (stat(BACKUP_MANAGER, &status) != 0 ||
-        !S_ISREG(status.st_mode)) {
-        printf("manager.app backup missing\n");
-        errno = ENOENT;
+    if (!backup_manager_is_valid()) {
+        errno = EINVAL;
+        report_error("manager.app.bak is incomplete or does not match stock manager");
+        patcher_log("FAIL restore: invalid manager backup");
         return -1;
     }
-    if (copy_file(BACKUP_MANAGER, MANAGER_PATH) != 0) { patcher_log("FAIL restore errno=%d", errno); return -1; }
+    if (copy_file(BACKUP_MANAGER, MANAGER_PATH) != 0) {
+        patcher_log("FAIL restore errno=%d", errno);
+        return -1;
+    }
     patcher_log("SUCCESS restore");
     return 0;
 }
@@ -477,9 +510,5 @@ int patcher_delete_backup(void)
 
 int patcher_backup_exists(void)
 {
-    struct stat status;
-
-    if (stat(BACKUP_MANAGER, &status) == 0 && S_ISREG(status.st_mode))
-        return 1;
-    return 0;
+    return backup_manager_is_valid();
 }

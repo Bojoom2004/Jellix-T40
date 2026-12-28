@@ -58,7 +58,7 @@ static void report_error(const char *where)
     printf("%s: errno=%d\n", where, errno);
 }
 
-void patcher_get_error(char *buffer, size_t capacity, int *error_number)
+void patcher_get_error(char *buffer, unsigned int capacity, int *error_number)
 {
     if (buffer && capacity)
         snprintf(buffer, capacity, "%s", last_error[0] ? last_error : "unknown error");

@@ -34,3 +34,8 @@ for i,s in enumerate(sh):
  print("SH",i,json.dumps(details))
 print("MEM",len(mem),hashlib.sha256(mem).hexdigest(),"target", [i for i in range(len(mem)) if mem.startswith(OLD,i)])
 print("STRINGS",strings.decode("utf-8","replace")[:2000])
+
+print("BCompr table raw",data[0xa588:0xa5c8].hex())
+print("BCompr table u32", [hex(x) for x in struct.unpack_from("<16I",data,0xa588)])
+print("Checksum raw",data[0xa5c8:0xa5d0].hex(),"u32",[hex(x) for x in struct.unpack_from("<2I",data,0xa5c8)])
+print("Raw around streams",[(hex(x),data[x:x+24].hex()) for x in (0x45c,0xeba,0x16d3,0x1b62)])

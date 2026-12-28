@@ -93,3 +93,20 @@ candidates=[
  ("raw_zero_checksum",data[:0xa5c8]+b"ACRC"+bytes(4))]
 for label,blob in candidates:
  print("CRC_CANDIDATE",label,hex(zlib.crc32(blob)&0xffffffff),hex(sum(blob)&0xffffffff),len(blob))
+
+def crc_mpeg(blob):
+ c=0xffffffff
+ for b in blob:
+  c ^= b<<24
+  for _ in range(8):
+   c=((c<<1)^0x04c11db7)&0xffffffff if c&0x80000000 else (c<<1)&0xffffffff
+ return c
+def crc_ref(blob,poly=0xedb88320,init=0xffffffff,xor=0xffffffff):
+ c=init
+ for b in blob:
+  c ^= b
+  for _ in range(8): c=(c>>1)^poly if c&1 else c>>1
+ return c^xor
+crc_inputs=[("raw_pre_tag",data[:0xa5c8]),("raw_with_tag",data[:0xa5cc]),("raw_full",data),("mem",mem),("mem_bss",mem+bytes(0x34c0-len(mem))),("expanded",expanded),("compressed",compressed),("text",blocks[0][4]+blocks[1][4]+blocks[2][4]),("text_addr",struct.pack("<I",0x60000000)+blocks[0][4]+blocks[1][4]+blocks[2][4]),("mem_addr",struct.pack("<I",0x60000000)+mem),("table",data[0xa588:0xa5c8]),("raw_load",data[0x80:0x28b8])]
+for label,blob in crc_inputs:
+ print("CRC_VARIANTS",label,"mpeg",hex(crc_mpeg(blob)),"crc32c",hex(crc_ref(blob,0x82f63b78)),"jam",hex(crc_ref(blob,xor=0)))

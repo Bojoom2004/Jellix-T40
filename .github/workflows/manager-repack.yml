@@ -23,3 +23,5 @@ jobs:
 # inspect toolchain archive
 
 # scan SDK compression routines
+
+# trigger checksum candidate test

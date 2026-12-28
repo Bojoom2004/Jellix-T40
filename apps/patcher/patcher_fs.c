@@ -22,6 +22,8 @@
 
 
 static char copy_buffer[COPY_BUF_SIZE];
+static char last_error[160];
+static int last_error_number;
 
 void patcher_log(const char *format, ...)
 {
@@ -51,7 +53,17 @@ void patcher_log(const char *format, ...)
 
 static void report_error(const char *where)
 {
+    snprintf(last_error, sizeof(last_error), "%s", where ? where : "unknown");
+    last_error_number = errno;
     printf("%s: errno=%d\n", where, errno);
+}
+
+void patcher_get_error(char *buffer, size_t capacity, int *error_number)
+{
+    if (buffer && capacity)
+        snprintf(buffer, capacity, "%s", last_error[0] ? last_error : "unknown error");
+    if (error_number)
+        *error_number = last_error_number;
 }
 
 static int join_path(char *out, size_t capacity,
@@ -194,8 +206,8 @@ static int copy_directory(const char *source, const char *destination)
                 return -1;
             }
         } else {
-            printf("Unsupported file type: %s\n", source_path);
             errno = EINVAL;
+            report_error(source_path);
             closedir(directory);
             return -1;
         }
@@ -409,6 +421,8 @@ cleanup:
 
 int patcher_backup_and_patch(void)
 {
+    last_error[0] = 0;
+    last_error_number = 0;
     patcher_log("START backup_and_patch");
     if (mkdir(BACKUP_DIR, 0755) != 0 && errno != EEXIST) {
         patcher_log("FAIL mkdir %s errno=%d", BACKUP_DIR, errno);
@@ -419,8 +433,7 @@ int patcher_backup_and_patch(void)
     patcher_log("BEGIN copy tree /mnt/diska -> %s", BACKUP_DISK);
     if (copy_directory("/mnt/diska", BACKUP_DISK) != 0) {
         patcher_log("FAIL copy tree errno=%d", errno);
-        printf("Full disk backup failed; cleaning partial backup\n");
-        remove_tree(BACKUP_DIR);
+        printf("Full disk backup failed; partial backup retained\n");
         return -1;
     }
 

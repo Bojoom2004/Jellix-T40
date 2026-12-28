@@ -107,12 +107,12 @@ int main(int argc, const char **argv)
     int has_backup;
     (void)argv;
 
-    if (!act_lib_init(NULL)) {
+    patcher_log("APP START");\n    if (!act_lib_init(NULL)) {\n        patcher_log("FAIL act_lib_init");
         act_lib_deinit();
         return 1;
     }
 
-    applib_init(argc, argv, APP_TYPE_GUI);
+    patcher_log("act_lib_init OK");\n    applib_init(argc, argv, APP_TYPE_GUI);\n    patcher_log("applib_init returned");
 
     window_handle = gui_wm_create_window(
         0, 0, SCREEN_W, SCREEN_H,
@@ -125,7 +125,7 @@ int main(int argc, const char **argv)
 
     register_sys_dispatcher((sys_msg_proc)system_callback);
 
-    has_backup = patcher_backup_exists();
+    patcher_log("window=%d dc=%d; checking backup", window_handle, dc_handle);\n    has_backup = patcher_backup_exists();\n    patcher_log("backup_exists=%d", has_backup);
 
     if (!has_backup) {
         draw_screen("BACKING UP /mnt/diska",
@@ -133,7 +133,7 @@ int main(int argc, const char **argv)
                     "Do not power off",
                     "Please wait");
 
-        if (patcher_backup_and_patch() == 0) {
+        patcher_log("calling backup_and_patch");\n        if (patcher_backup_and_patch() == 0) {\n            patcher_log("UI result: patch success");
             draw_screen("PATCH COMPLETE",
                         "Backup saved: /mnt/card/bekp",
                         "manager.app patched",
@@ -179,7 +179,7 @@ int main(int argc, const char **argv)
         }
     }
 
-    unregister_sys_dispatcher();
+    patcher_log("APP EXIT");\n    unregister_sys_dispatcher();
     if (window_handle != 0)
         gui_wm_delete_window(window_handle);
     applib_quit();

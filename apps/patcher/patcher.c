@@ -147,10 +147,17 @@ int main(int argc, const char **argv)
                         "manager.app patched",
                         "Restart manager to test");
         } else {
+            char error_text[40];
+            char error_line[48];
+            char errno_line[32];
+            int error_number = 0;
+            patcher_get_error(error_text, sizeof(error_text), &error_number);
+            snprintf(error_line, sizeof(error_line), "FAIL: %.32s", error_text);
+            snprintf(errno_line, sizeof(errno_line), "errno=%d", error_number);
             draw_screen("PATCH FAILED",
-                        "Backup may be incomplete",
-                        "Do not delete /mnt/card/bekp",
-                        "Check diagnostics");
+                        error_line,
+                        errno_line,
+                        "KEEP /mnt/card/bekp");
         }
         wait_for_exit();
     } else {

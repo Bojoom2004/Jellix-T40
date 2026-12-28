@@ -17,3 +17,5 @@ jobs:
         with:
           name: manager-inspect
           path: manager-inspect.txt
+
+# trigger checksum diagnostics

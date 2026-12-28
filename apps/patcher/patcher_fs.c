@@ -53,9 +53,18 @@ void patcher_log(const char *format, ...)
 
 static void report_error(const char *where)
 {
+    int saved_errno = errno ? errno : EIO;
     snprintf(last_error, sizeof(last_error), "%s", where ? where : "unknown");
-    last_error_number = errno;
-    printf("%s: errno=%d\n", where, errno);
+    last_error_number = saved_errno;
+    printf("%s: errno=%d\n", where ? where : "unknown", saved_errno);
+}
+
+static void report_fallback_error(const char *where)
+{
+    if (!last_error[0]) {
+        if (!errno) errno = EIO;
+        report_error(where);
+    }
 }
 
 void patcher_get_error(char *buffer, unsigned int capacity, int *error_number)
@@ -148,8 +157,10 @@ static int copy_file(const char *source, const char *destination)
         }
     }
 
-    if (close(input_fd) != 0)
+    if (close(input_fd) != 0) {
+        report_error(source);
         result = -1;
+    }
     if (close(output_fd) != 0) {
         report_error(destination);
         result = -1;
@@ -176,7 +187,17 @@ static int copy_directory(const char *source, const char *destination)
         return -1;
     }
 
-    while ((entry = readdir(directory)) != NULL) {
+    for (;;) {
+        errno = 0;
+        entry = readdir(directory);
+        if (entry == NULL) {
+            if (errno != 0) {
+                report_error(source);
+                closedir(directory);
+                return -1;
+            }
+            break;
+        }
         if (strcmp(entry->d_name, ".") == 0 ||
             strcmp(entry->d_name, "..") == 0)
             continue;
@@ -432,21 +453,24 @@ int patcher_backup_and_patch(void)
 
     patcher_log("BEGIN copy tree /mnt/diska -> %s", BACKUP_DISK);
     if (copy_directory("/mnt/diska", BACKUP_DISK) != 0) {
-        patcher_log("FAIL copy tree errno=%d", errno);
+        report_fallback_error("copy tree /mnt/diska");
+        patcher_log("FAIL copy tree errno=%d", last_error_number);
         printf("Full disk backup failed; partial backup retained\n");
         return -1;
     }
 
     patcher_log("DONE copy tree; copy manager backup");
     if (copy_file(MANAGER_PATH, BACKUP_MANAGER) != 0) {
-        patcher_log("FAIL manager backup errno=%d", errno);
+        report_fallback_error("copy manager backup");
+        patcher_log("FAIL manager backup errno=%d", last_error_number);
         printf("Separate manager backup failed; backup retained\n");
         return -1;
     }
 
     patcher_log("DONE manager backup; patch manager");
     if (patch_manager() != 0) {
-        patcher_log("FAIL patch_manager errno=%d", errno);
+        report_fallback_error("patch manager.app");
+        patcher_log("FAIL patch_manager errno=%d", last_error_number);
         printf("Patch failed; original manager backup retained\n");
         return -1;
     }

@@ -1,26 +1,36 @@
 #!/usr/bin/env python3
 import urllib.request, zlib, struct, json, hashlib
-URL = "https://raw.githubusercontent.com/Bojoom2004/Jellix-So/main/manager.app"
-OLD = b"/mnt/diska/apps/launcher/launcher.app\0"
-NEW = b"/mnt/card/jellix/launcher.app\0"
-data = urllib.request.urlopen(URL, timeout=30).read()
-print("file_size", len(data), "sha256", hashlib.sha256(data).hexdigest())
-print("elf_header", data[:52].hex())
-print("elf", struct.unpack_from("<16sHHIIIIIHHHHHH", data, 0)[1:])
-found=[]
-for off in range(len(data)-2):
-    if data[off] == 0x78 and data[off+1] in (0x01,0x5e,0x9c,0xda):
-        try:
-            d=zlib.decompressobj()
-            out=d.decompress(data[off:])+d.flush()
-            consumed=len(data[off:])-len(d.unused_data)
-            if len(out)>0:
-                item={"offset":off,"consumed":consumed,"output_size":len(out),
-                      "eof":d.eof,"unused":len(d.unused_data),
-                      "old_offsets":[i for i in range(len(out)) if out.startswith(OLD,i)],
-                      "sha256":hashlib.sha256(out).hexdigest(),
-                      "head":out[:16].hex()}
-                found.append(item)
-        except zlib.error:
-            pass
-print("zlib_streams", json.dumps(found, indent=2))
+BASE="https://raw.githubusercontent.com/Bojoom2004/Jellix-So/main/"
+def get(name): return urllib.request.urlopen(BASE+name,timeout=30).read()
+data=get("manager.app")
+mem=get("manager.app.memimage_base_60000000.bin")
+strings=get("manager.app.strings.txt")
+OLD=b"/mnt/diska/apps/launcher/launcher.app\0"
+print("FILE",len(data),hashlib.sha256(data).hexdigest())
+h=struct.unpack_from("<16sHHIIIIIHHHHHH",data,0)
+(_,typ,mach,ver,entry,phoff,shoff,flags,ehsize,phentsize,phnum,shentsize,shnum,shstrndx)=h
+print("ELF",{"type":typ,"machine":mach,"entry":hex(entry),"phoff":phoff,"phentsize":phentsize,"phnum":phnum,"shoff":shoff,"shentsize":shentsize,"shnum":shnum,"shstrndx":shstrndx,"flags":hex(flags)})
+ph=[]
+for i in range(phnum):
+ p=struct.unpack_from("<IIIIIIII",data,phoff+i*phentsize)
+ ph.append(p)
+ print("PH",i,{"type":hex(p[0]),"offset":hex(p[1]),"vaddr":hex(p[2]),"paddr":hex(p[3]),"filesz":hex(p[4]),"memsz":hex(p[5]),"flags":hex(p[6]),"align":hex(p[7])})
+sh=[]
+for i in range(shnum):
+ s=struct.unpack_from("<IIIIIIIIII",data,shoff+i*shentsize);sh.append(s)
+strsec=sh[shstrndx]; names=data[strsec[4]:strsec[4]+strsec[5]]
+def sname(off):
+ e=names.find(b"\0",off)
+ return names[off:e].decode("ascii","replace") if off<len(names) else "?"
+for i,s in enumerate(sh):
+ name=sname(s[0]); typ,fl,addr,off,size,link,info,align,entsize=s[1:]
+ raw=data[off:off+size] if off+size<=len(data) else b""
+ details={"name":name,"type":hex(typ),"flags":hex(fl),"addr":hex(addr),"offset":hex(off),"size":hex(size),"link":link,"info":info,"align":align,"entsize":entsize}
+ if raw[:2]==b"\x78\x9c" or (len(raw)>2 and raw[0]==0x78):
+  try:
+   d=zlib.decompressobj(); out=d.decompress(raw)+d.flush()
+   details.update({"zlib_out":len(out),"zlib_eof":d.eof,"zlib_consumed":len(raw)-len(d.unused_data),"target":[j for j in range(len(out)) if out.startswith(OLD,j)],"out_sha":hashlib.sha256(out).hexdigest()})
+  except Exception as e: details["zlib_error"]=str(e)
+ print("SH",i,json.dumps(details))
+print("MEM",len(mem),hashlib.sha256(mem).hexdigest(),"target", [i for i in range(len(mem)) if mem.startswith(OLD,i)])
+print("STRINGS",strings.decode("utf-8","replace")[:2000])

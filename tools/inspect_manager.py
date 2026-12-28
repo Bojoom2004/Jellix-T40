@@ -78,3 +78,18 @@ for n in zf.namelist():
    for i,line in enumerate(txt):
     if any(k in line.lower() for k in ("bcompr","acrc","zlib","crc32","checksum","compress")):
      print("\n".join(f"{j+1}: {txt[j]}" for j in range(max(0,i-2),min(len(txt),i+4))))
+
+blocks=[(a,o,u,c,zlib.decompress(data[o:o+c])) for a,o,u,c in struct.iter_unpack("<4I",data[0xa588:0xa5c8])]
+compressed=b"".join(data[o:o+c] for a,o,u,c,_ in blocks)
+expanded=b"".join(x[4] for x in blocks)
+candidates=[
+ ("compressed_blocks",compressed),("all_sections",data[0x80:0xa5c8]),
+ ("mem_plus_bss",mem+bytes(0x34c0-len(mem))),
+ ("mem_plus_0x1000",mem+bytes(0x1000)),
+ ("block3",blocks[2][4]),("text1",blocks[0][4]+blocks[1][4]+blocks[2][4]),
+ ("data",blocks[3][4]),("compressed3",data[blocks[2][1]:blocks[2][1]+blocks[2][3]]),
+ ("elf_without_debug",data[:0x1b8c]+data[0xa588:0xa5c8]),
+ ("raw_zero_crc",data[:0xa5cc]+bytes(4)),
+ ("raw_zero_checksum",data[:0xa5c8]+b"ACRC"+bytes(4))]
+for label,blob in candidates:
+ print("CRC_CANDIDATE",label,hex(zlib.crc32(blob)&0xffffffff),hex(sum(blob)&0xffffffff),len(blob))

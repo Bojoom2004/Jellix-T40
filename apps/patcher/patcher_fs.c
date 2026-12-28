@@ -67,6 +67,7 @@ static int copy_file(const char *source, const char *destination)
     int input_fd = -1;
     int output_fd = -1;
     int result = -1;
+    struct stat source_status;
 
     input_fd = open(source, O_RDONLY);
     if (input_fd < 0) {
@@ -74,7 +75,14 @@ static int copy_file(const char *source, const char *destination)
         return -1;
     }
 
-    output_fd = open(destination, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fstat(input_fd, &source_status) != 0) {
+        report_error(source);
+        close(input_fd);
+        return -1;
+    }
+
+    output_fd = open(destination, O_WRONLY | O_CREAT | O_TRUNC,
+                      source_status.st_mode & 0777);
     if (output_fd < 0) {
         report_error(destination);
         close(input_fd);

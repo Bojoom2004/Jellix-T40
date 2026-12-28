@@ -88,6 +88,14 @@ jobs:
             "$COMPILER" --version
           fi
 
+      - name: Build patcher.app with T40
+        shell: bash
+        run: |
+          set -euxo pipefail
+          bash scripts/build_patcher.sh
+          test -s out/patcher/patcher.app
+          file out/patcher/patcher.app
+
       - name: Build emulator.app with T40
         shell: bash
         run: |

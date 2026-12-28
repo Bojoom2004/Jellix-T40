@@ -1,33 +1,27 @@
-name: Inspect manager.app compression
+name: Rebuild manager.app for Jellix patcher
 on:
   push:
     branches: [manager-repack-work]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  inspect:
+  repack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/inspect_manager.py | tee manager-inspect.txt
-      - uses: actions/upload-artifact@v4
+      - name: Reconstruct and patch the stock manager ELF
+        run: |
+          set -euxo pipefail
+          python tools/repack_manager.py --out out/manager
+          file out/manager/manager_patched.app
+          readelf -h -l -S out/manager/manager_patched.app
+          readelf --lint -h -l -S out/manager/manager_patched.app
+      - name: Upload reconstructed manager and embedded data
+        uses: actions/upload-artifact@v4
         with:
-          name: manager-inspect
-          path: manager-inspect.txt
-
-# trigger checksum diagnostics
-
-# inspect toolchain archive
-
-# scan SDK compression routines
-
-# trigger checksum candidate test
-
-# trigger CRC model scan
-
-# trigger CRC parameter scan
-
-# inspect manager archive source
+          name: manager-rebuilt
+          path: out/manager/**

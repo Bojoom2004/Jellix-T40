@@ -64,3 +64,17 @@ if all(p.exists() for p in parts):
     for i,line in enumerate(lines):
      if any(k in line.lower() for k in ("bcompr","acrc","__chksum","zlib.compress")):
       print("\n".join(f"{j+1}: {lines[j]}" for j in range(max(0,i-3),min(len(lines),i+5))))
+
+zf=zipfile.ZipFile(io.BytesIO(archive))
+for n in zf.namelist():
+ try:
+  raw=zf.read(n)
+ except Exception:
+  continue
+ if any(k in raw for k in (b"__bcomprtab",b"ACRC",b"zlib.compress",b"crc32")):
+  print("ARCHIVE_STRING_HIT",n)
+  if n.lower().endswith((".py",".sh",".c",".h",".txt")):
+   txt=raw.decode("utf-8","replace").splitlines()
+   for i,line in enumerate(txt):
+    if any(k in line.lower() for k in ("bcompr","acrc","zlib","crc32","checksum","compress")):
+     print("\n".join(f"{j+1}: {txt[j]}" for j in range(max(0,i-2),min(len(txt),i+4))))

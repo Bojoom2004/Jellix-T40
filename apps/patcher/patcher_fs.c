@@ -36,7 +36,7 @@ void patcher_log(const char *format, ...)
     va_end(ap);
     if (n < 0) return;
     if (n > (int)sizeof(line) - 3) n = (int)sizeof(line) - 3;
-    line[n++] = '\\n';
+    line[n++] = '\n';
     for (i = 0; i < 2; ++i) {
         fd = open(paths[i], O_WRONLY | O_CREAT | O_APPEND, 0644);
         if (fd >= 0) {
@@ -45,7 +45,7 @@ void patcher_log(const char *format, ...)
             return;
         }
     }
-    printf("PATCHER LOG ERROR: cannot open SD or internal log (errno=%d)\\n", errno);
+    printf("PATCHER LOG ERROR: cannot open SD or internal log (errno=%d)\n", errno);
 }
 
 

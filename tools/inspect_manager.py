@@ -110,3 +110,20 @@ def crc_ref(blob,poly=0xedb88320,init=0xffffffff,xor=0xffffffff):
 crc_inputs=[("raw_pre_tag",data[:0xa5c8]),("raw_with_tag",data[:0xa5cc]),("raw_full",data),("mem",mem),("mem_bss",mem+bytes(0x34c0-len(mem))),("expanded",expanded),("compressed",compressed),("text",blocks[0][4]+blocks[1][4]+blocks[2][4]),("text_addr",struct.pack("<I",0x60000000)+blocks[0][4]+blocks[1][4]+blocks[2][4]),("mem_addr",struct.pack("<I",0x60000000)+mem),("table",data[0xa588:0xa5c8]),("raw_load",data[0x80:0x28b8])]
 for label,blob in crc_inputs:
  print("CRC_VARIANTS",label,"mpeg",hex(crc_mpeg(blob)),"crc32c",hex(crc_ref(blob,0x82f63b78)),"jam",hex(crc_ref(blob,xor=0)))
+
+def crc_mpeg2(blob,init=0xffffffff,xor=0):
+ c=init
+ for b in blob:
+  c ^= b<<24
+  for _ in range(8):
+   c=((c<<1)^0x04c11db7)&0xffffffff if c&0x80000000 else (c<<1)&0xffffffff
+ return c^xor
+variants=[]
+for label,blob in crc_inputs:
+ for init in (0,0xffffffff):
+  for xor in (0,0xffffffff):
+   variants.append((f"{label}:ref_init{init:08x}_xor{xor:08x}",crc_ref(blob,0xedb88320,init,xor)))
+   variants.append((f"{label}:mpeg_init{init:08x}_xor{xor:08x}",crc_mpeg2(blob,init,xor)))
+for label,value in variants:
+ if value==stored: print("CRC_MATCH",label,hex(value))
+print("CRC_VARIANT_EXAMPLES",[(x,hex(v)) for x,v in variants[:16]])

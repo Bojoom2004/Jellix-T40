@@ -2,9 +2,6 @@ name: Inspect manager.app compression
 on:
   push:
     branches: [manager-repack-work]
-    paths:
-      - ".github/workflows/manager-repack.yml"
-      - "tools/inspect_manager.py"
 permissions:
   contents: read
 jobs:
